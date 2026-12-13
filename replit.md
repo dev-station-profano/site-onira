@@ -9,3 +9,7 @@ python3 -m http.server 5000 --bind 0.0.0.0
 ```
 
 Open the Replit web preview to view `index.html`.
+
+## Comunicação
+
+Responda sempre em português nas conversas sobre este projeto.
