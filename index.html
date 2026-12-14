@@ -100,7 +100,7 @@ body::after{
 .hero-bg .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,transparent 35%,var(--ink) 92%)}
 .hero-grid{position:relative;z-index:2;width:100%;padding:0 clamp(24px,5vw,76px)}
 .hero-copy{max-width:720px}
-.hero-play{position:absolute;top:50%;left:68%;right:auto;display:grid;place-items:center;width:84px;height:84px;
+.hero-play{position:absolute;z-index:3;top:50%;left:68%;right:auto;display:grid;place-items:center;width:84px;height:84px;
   border:1px solid rgba(255,255,255,.42);border-radius:50%;color:#fff;background:rgba(8,7,13,.46);
   backdrop-filter:blur(5px);cursor:pointer;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.88);
   transition:opacity .22s ease,transform .22s ease,background .22s ease}
@@ -267,19 +267,19 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
   .logline{font-size:14px;line-height:1.45;margin-bottom:20px}
   .hero-cta{align-items:center}
   .hero-cta .btn{width:auto;max-width:100%;justify-content:center;padding:10px 16px;font-size:13px}
-  .hero-play{position:absolute;top:calc(0px - clamp(260px,72vw,320px) - 20px);left:50%;right:auto;
-    display:grid;place-items:center;width:100vw;height:clamp(260px,72vw,320px);margin:0;
+  .hero-play{position:absolute;top:var(--nav-height);left:0;right:auto;
+    display:grid;place-items:center;width:100%;height:clamp(260px,72vw,320px);margin:0;
     border:0;border-radius:0;background:transparent;backdrop-filter:none;opacity:1;
-    pointer-events:auto;visibility:visible;transform:translateX(-50%)}
+    pointer-events:auto;visibility:visible;transform:none}
   .hero-play::before{content:"";position:absolute;left:50%;top:50%;width:76px;height:76px;
     transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.42);border-radius:50%;
     background:rgba(8,7,13,.5);backdrop-filter:blur(5px);transition:background .2s ease}
   .hero-play svg{position:relative;z-index:1;width:34px;height:34px;margin:0}
   .hero.controls-visible .hero-play,.hero:focus-within .hero-play{
-    opacity:1;pointer-events:auto;visibility:visible;transform:translateX(-50%)}
+    opacity:1;pointer-events:auto;visibility:visible;transform:none}
   .hero.preview-playing .hero-play,.hero.preview-playing:hover .hero-play,.hero.preview-playing:focus-within .hero-play{
-    opacity:0;pointer-events:none;visibility:hidden;transform:translateX(-50%)}
-  .hero-play:hover{background:transparent;transform:translateX(-50%)}
+    opacity:0;pointer-events:none;visibility:hidden;transform:none}
+  .hero-play:hover{background:transparent;transform:none}
   .hero-play:hover::before{background:rgba(255,106,26,.9)}
   .meta-row{justify-content:flex-start;gap:22px;margin-top:18px}
   .meta .n{font-size:15px}
@@ -353,13 +353,13 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
         <div class="meta"><span class="n">+128 mil</span><span class="k">na comunidade</span></div>
         <div class="meta"><span class="n">12</span><span class="k">episódios lançados</span></div>
       </div>
-      <button class="hero-play" type="button" onclick="toggleHeroPreview()" aria-label="Reproduzir a prévia do vídeo">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-      </button>
       <a class="btn btn-primary tgbtn preview-end-cta" href="#" aria-live="polite">Aproveite tudo no nosso grupo do Telegram</a>
       <p class="preview-error-message" id="previewError" aria-live="polite">Não foi possível carregar a prévia. Tente novamente.</p>
     </div>
   </div>
+  <button class="hero-play" type="button" onclick="toggleHeroPreview()" aria-label="Reproduzir a prévia do vídeo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+  </button>
 </header>
 
 <!-- ============ EPISODES ============ -->
