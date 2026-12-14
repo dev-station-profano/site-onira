@@ -112,6 +112,12 @@ body::after{
    radial-gradient(circle at 30% 20%,rgba(255,176,32,.55),transparent 45%),
    radial-gradient(circle at 75% 80%,rgba(84,40,255,.6),transparent 50%),
    linear-gradient(160deg,#2a1230,#0b0a1a 70%)}
+.poster.has-video-frame .art{background-image:linear-gradient(180deg,rgba(8,7,13,.04),rgba(8,7,13,.04)),url("assets/onira-video-preview-portrait.jpg");
+  background-position:center 35%;background-size:cover}
+.poster.season-trailer.has-video-frame .art{background-image:linear-gradient(180deg,rgba(8,7,13,.05),rgba(8,7,13,.2)),url("assets/onira-video-preview-wide.jpg");
+  background-position:center;background-size:cover}
+.poster.has-video-frame .scan{display:none}
+.poster.has-video-frame .ptitle,.poster.has-video-frame .ptag{display:none}
 .poster .scan{position:absolute;inset:0;background:repeating-linear-gradient(transparent,transparent 3px,rgba(0,0,0,.18) 4px)}
 .poster .ptitle{position:absolute;left:20px;bottom:76px;right:20px;font-family:"Anton";font-size:30px;line-height:.92;text-transform:uppercase;letter-spacing:.02em}
 .poster .ptag{position:absolute;left:20px;bottom:54px;color:var(--amber-hot);font-size:12px;font-weight:600}
@@ -296,7 +302,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
       </div>
     </div>
     <div class="hero-art rv">
-      <div class="poster" onclick="openModal()">
+      <div class="poster has-video-frame" onclick="openModal()">
         <div class="art"></div><div class="scan"></div>
         <span class="badge">Temporada 1</span>
         <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
@@ -332,7 +338,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 <section class="block" id="previa">
   <div class="wrap">
     <div class="head rv"><h2>Prévia da temporada</h2><p>Assista a um trecho de “Caçadores do Véu” em qualquer tela.</p></div>
-    <div class="poster rv season-trailer" onclick="openModal()">
+    <div class="poster rv season-trailer has-video-frame" onclick="openModal()">
       <div class="art"></div><div class="scan"></div>
       <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
       <div class="badge">Trailer oficial</div>
@@ -380,7 +386,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="box">
     <button class="close" onclick="closeModal()" aria-label="Fechar">×</button>
-    <video id="previewVideo" controls playsinline preload="metadata" aria-label="Prévia de Caçadores do Véu">
+    <video id="previewVideo" controls playsinline preload="metadata" poster="assets/onira-video-preview-wide.jpg" aria-label="Prévia de Caçadores do Véu">
       <source src="attached_assets/Cap_351_-_paginas_9_e_10_(Happy_Wan)_1797208811111.mp4" type="video/mp4">
       Seu navegador não consegue reproduzir este vídeo.
     </video>
