@@ -74,6 +74,10 @@ body::after{
 /* ============ hero ============ */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 60px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg .hero-image{position:absolute;inset:120px 0 0;background:url("assets/onira-hero-background.webp") center top/100% auto no-repeat}
+.hero-bg .hero-image::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(8,7,13,.78),rgba(8,7,13,.54) 54%,rgba(8,7,13,.24)),
+    linear-gradient(180deg,rgba(8,7,13,.18),rgba(8,7,13,.12) 42%,var(--ink) 100%)}
 .hero-bg .glow-a{position:absolute;width:70vw;height:70vw;top:-25vw;right:-15vw;border-radius:50%;
   background:radial-gradient(circle,rgba(255,106,26,.5),rgba(255,106,26,0) 60%);filter:blur(30px)}
 .hero-bg .glow-b{position:absolute;width:60vw;height:60vw;bottom:-25vw;left:-20vw;border-radius:50%;
@@ -224,6 +228,9 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
   .wrap{padding-inline:18px}
   .nav{padding:12px 18px}
   .hero{min-height:auto;padding:112px 0 54px}
+  .hero-bg .hero-image{inset:110px 0 0;background-size:auto 360px;background-position:center top}
+  .hero-bg .hero-image::after{background:linear-gradient(90deg,rgba(8,7,13,.82),rgba(8,7,13,.68) 65%,rgba(8,7,13,.54)),
+    linear-gradient(180deg,rgba(8,7,13,.2),rgba(8,7,13,.3) 44%,var(--ink) 100%)}
   .hero-grid{gap:30px}
   .title{font-size:clamp(48px,14vw,76px)}
   .logline{font-size:16px}
@@ -284,7 +291,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 <!-- ============ HERO ============ -->
 <header class="hero">
   <div class="hero-bg">
-    <div class="glow-a"></div><div class="glow-b"></div><div class="vignette"></div>
+    <div class="hero-image"></div><div class="glow-a"></div><div class="glow-b"></div><div class="vignette"></div>
   </div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
