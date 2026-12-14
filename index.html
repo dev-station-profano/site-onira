@@ -92,18 +92,17 @@ body::after{
 .hero-bg .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,transparent 35%,var(--ink) 92%)}
 .hero-grid{position:relative;z-index:2;width:100%;padding:0 clamp(24px,5vw,76px)}
 .hero-copy{max-width:720px}
-.hero-play{position:absolute;top:50%;right:14%;display:grid;place-items:center;width:84px;height:84px;
+.hero-play{position:absolute;top:50%;left:68%;right:auto;display:grid;place-items:center;width:84px;height:84px;
   border:1px solid rgba(255,255,255,.42);border-radius:50%;color:#fff;background:rgba(8,7,13,.46);
-  backdrop-filter:blur(5px);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(-50%) scale(.88);
+  backdrop-filter:blur(5px);cursor:pointer;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.88);
   transition:opacity .22s ease,transform .22s ease,background .22s ease}
 .hero-play svg{width:28px;height:28px;margin-left:4px;fill:currentColor}
-.hero-play .pause-icon{display:none}
-.hero:hover .hero-play,.hero:focus-within .hero-play{opacity:1;pointer-events:auto;transform:translateY(-50%) scale(1)}
-.hero.preview-playing .hero-play{opacity:1;pointer-events:auto;transform:translateY(-50%) scale(1)}
-.hero.preview-playing .hero-play .play-icon{display:none}
-.hero.preview-playing .hero-play .pause-icon{display:block}
+.hero:hover .hero-play,.hero:focus-within .hero-play{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.hero.controls-visible .hero-play{opacity:1;pointer-events:auto;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.hero.preview-playing .hero-play,.hero.preview-playing:hover .hero-play,.hero.preview-playing:focus-within .hero-play{
+  opacity:0;pointer-events:none;visibility:hidden;transform:translate(-50%,-50%) scale(.88)}
 .hero.preview-ended .hero-play{display:none}
-.hero-play:hover{background:rgba(255,106,26,.9);transform:translateY(-50%) scale(1.08)}
+.hero-play:hover{background:rgba(255,106,26,.9);transform:translate(-50%,-50%) scale(1.08)}
 .preview-end-cta{display:none;margin-top:18px;max-width:100%;white-space:normal;text-align:center}
 .hero.preview-ended .preview-end-cta{display:inline-flex}
 .preview-error-message{display:none;color:#ffd1c2;font-size:14px;margin-top:14px}
@@ -225,7 +224,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
   .nav-links.open{opacity:1;visibility:visible;transform:translateY(0)}
   .nav-links a{padding:11px 12px;border-radius:10px}
   .nav-links .btn{justify-content:center;margin-top:5px}
-  .hero-play{right:9%}
+  .hero-play{left:78%}
   .poster{max-width:340px;margin:0 auto}
   .how{grid-template-columns:1fr}
 }
@@ -243,10 +242,13 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
   .logline{font-size:16px}
   .hero-cta{align-items:stretch}
   .hero-cta .btn{width:100%;justify-content:center}
-  .hero-play{position:relative;top:auto;right:auto;width:62px;height:62px;margin:24px 0 0;
-    opacity:1;pointer-events:auto;transform:none}
+  .hero-play{position:relative;top:auto;left:auto;right:auto;width:62px;height:62px;margin:24px auto 0;
+    opacity:0;pointer-events:none;visibility:hidden;transform:none}
+  .hero:hover .hero-play{opacity:0;pointer-events:none;visibility:hidden}
+  .hero.controls-visible .hero-play,.hero:focus-within .hero-play{opacity:1;pointer-events:auto;visibility:visible}
+  .hero.preview-playing .hero-play,.hero.preview-playing:hover .hero-play,.hero.preview-playing:focus-within .hero-play{
+    opacity:0;pointer-events:none;visibility:hidden}
   .hero-play:hover{transform:scale(1.05)}
-  .hero.preview-playing .hero-play{transform:none}
   .meta-row{justify-content:space-between;gap:12px}
   .meta .n{font-size:18px}
   .meta .k{font-size:11px}
@@ -320,8 +322,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
         <div class="meta"><span class="n">12</span><span class="k">episódios lançados</span></div>
       </div>
       <button class="hero-play" type="button" onclick="toggleHeroPreview()" aria-label="Reproduzir a prévia do vídeo">
-        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
       </button>
       <a class="btn btn-primary tgbtn preview-end-cta" href="#" aria-live="polite">Aproveite tudo no nosso grupo do Telegram</a>
       <p class="preview-error-message" id="previewError" aria-live="polite">Não foi possível carregar a prévia. Tente novamente.</p>
@@ -477,8 +478,25 @@ tick(); setInterval(tick,1000);
 /* ======= prévia no fundo, limitada a 30 segundos ======= */
 var heroSection=document.querySelector('.hero');
 var heroPreviewVideo=document.getElementById('heroPreviewVideo');
-var heroPlayButton=document.querySelector('.hero-play');
 var previewLimit=30;
+var heroControlsTimer;
+
+function revealHeroPlay(){
+  if(!window.matchMedia('(hover: none)').matches||
+    heroSection.classList.contains('preview-playing')||
+    heroSection.classList.contains('preview-ended'))return;
+  heroSection.classList.add('controls-visible');
+  window.clearTimeout(heroControlsTimer);
+  heroControlsTimer=window.setTimeout(function(){
+    heroSection.classList.remove('controls-visible');
+  },3200);
+}
+
+heroSection.addEventListener('pointermove',function(event){
+  if(event.pointerType==='touch')revealHeroPlay();
+},{passive:true});
+heroSection.addEventListener('touchstart',revealHeroPlay,{passive:true});
+heroSection.addEventListener('touchmove',revealHeroPlay,{passive:true});
 
 function finishHeroPreview(){
   if(heroSection.classList.contains('preview-ended'))return;
@@ -491,16 +509,16 @@ function finishHeroPreview(){
 function playHeroPreview(){
   if(heroSection.classList.contains('preview-ended'))return;
   heroSection.classList.remove('preview-error');
+  heroSection.classList.remove('controls-visible');
+  window.clearTimeout(heroControlsTimer);
   heroSection.classList.add('preview-playing');
   var playback=heroPreviewVideo.play();
   if(playback&&playback.catch){
     playback.catch(function(){
       heroSection.classList.remove('preview-playing');
       heroSection.classList.add('preview-error');
-      heroPlayButton.setAttribute('aria-label','Reproduzir a prévia do vídeo');
     });
   }
-  heroPlayButton.setAttribute('aria-label','Pausar a prévia do vídeo');
 }
 
 function toggleHeroPreview(){
@@ -510,7 +528,6 @@ function toggleHeroPreview(){
   }else{
     heroPreviewVideo.pause();
     heroSection.classList.remove('preview-playing');
-    heroPlayButton.setAttribute('aria-label','Retomar a prévia do vídeo');
   }
 }
 
