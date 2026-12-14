@@ -240,12 +240,22 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
   :root{--nav-height:69px}
   .wrap{padding-inline:18px}
   .nav{padding:0 18px}
-  .hero{min-height:auto;padding:112px 0 54px}
-  .hero-bg .hero-image{inset:var(--nav-height) 0 0;background-position:center 40%}
+  .hero{min-height:auto;padding:calc(var(--nav-height) + 37vw + 24px) 0 54px}
+  .hero-bg .hero-image{
+    inset:var(--nav-height) 0 0;
+    background-color:var(--ink);
+    background-size:100% auto;
+    background-position:center top;
+  }
   .hero-bg .hero-background-video{top:var(--nav-height);height:calc(100% - var(--nav-height))}
-  .hero-bg .hero-video-shade{top:var(--nav-height)}
-  .hero-bg .hero-image::after{background:linear-gradient(90deg,rgba(8,7,13,.86),rgba(8,7,13,.72) 65%,rgba(8,7,13,.56)),
-    linear-gradient(180deg,rgba(8,7,13,.18),rgba(8,7,13,.4))}
+  .hero-bg .hero-video-shade{
+    inset:var(--nav-height) 0 0;
+    background:linear-gradient(180deg,rgba(8,7,13,.08),rgba(8,7,13,.36) 38%,rgba(8,7,13,.82) 100%);
+  }
+  .hero-bg .hero-image::after{
+    background:linear-gradient(180deg,rgba(8,7,13,.04) 0%,rgba(8,7,13,.08) 56%,rgba(8,7,13,.68) 100%);
+  }
+  .hero-bg .vignette{background:linear-gradient(180deg,transparent 0%,rgba(8,7,13,.05) 48%,var(--ink) 100%)}
   .hero-grid{padding:0 18px}
   .hero-logo{width:min(100%,420px)}
   .logline{font-size:16px}
