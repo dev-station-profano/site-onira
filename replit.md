@@ -2,10 +2,10 @@
 
 This project is a standalone static HTML site. It does not need package installation or environment secrets.
 
-The Replit workflow serves the project root on port `5000` with Python's built-in HTTP server:
+The Replit workflow serves the project root on port `5000` with a small Python server that supports video range requests:
 
 ```sh
-python3 -m http.server 5000 --bind 0.0.0.0
+python3 server.py
 ```
 
 Open the Replit web preview to view `index.html`.

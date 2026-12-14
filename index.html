@@ -57,6 +57,8 @@ body::after{
 .nav-links{display:flex;gap:30px;align-items:center}
 .nav-links a{color:var(--fog);font-size:14.5px;font-weight:500;transition:color .2s}
 .nav-links a:hover{color:var(--white)}
+.menu-toggle{display:none;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 14px;
+  color:var(--white);font:600 14px/1 "Sora",sans-serif;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px}
 .btn{
   display:inline-flex;align-items:center;gap:9px;
   font-weight:700;font-size:14.5px;border:0;cursor:pointer;
@@ -104,6 +106,7 @@ body::after{
 /* hero poster */
 .poster{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;
   border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.9);transform:rotate(1.5deg)}
+.poster.season-trailer{aspect-ratio:16/7;transform:none;max-width:none}
 .poster .art{position:absolute;inset:0;
   background:
    radial-gradient(circle at 30% 20%,rgba(255,176,32,.55),transparent 45%),
@@ -190,6 +193,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .modal .box .scene h4{font-family:"Anton";font-size:26px;text-transform:uppercase;margin-bottom:8px}
 .modal .box .scene p{color:var(--fog);font-size:14px;max-width:44ch}
+.modal .box video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 .modal .close{position:absolute;top:18px;right:18px;z-index:5;background:rgba(0,0,0,.5);border:1px solid var(--line);color:#fff;
   width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:20px}
 
@@ -199,10 +203,56 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 
 /* ============ responsive ============ */
 @media(max-width:900px){
-  .nav-links{display:none}
+  .menu-toggle{display:inline-flex}
+  .nav-links{position:absolute;top:calc(100% - 1px);left:16px;right:16px;display:flex;flex-direction:column;align-items:stretch;gap:4px;
+    padding:12px;background:rgba(14,12,24,.98);border:1px solid var(--line);border-radius:16px;opacity:0;visibility:hidden;
+    transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
+  .nav-links.open{opacity:1;visibility:visible;transform:translateY(0)}
+  .nav-links a{padding:11px 12px;border-radius:10px}
+  .nav-links .btn{justify-content:center;margin-top:5px}
   .hero-grid{grid-template-columns:1fr;gap:38px}
   .poster{max-width:340px;margin:0 auto}
   .how{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .wrap{padding-inline:18px}
+  .nav{padding:12px 18px}
+  .hero{min-height:auto;padding:112px 0 54px}
+  .hero-grid{gap:30px}
+  .title{font-size:clamp(48px,14vw,76px)}
+  .logline{font-size:16px}
+  .hero-cta{align-items:stretch}
+  .hero-cta .btn{width:100%;justify-content:center}
+  .meta-row{justify-content:space-between;gap:12px}
+  .meta .n{font-size:18px}
+  .meta .k{font-size:11px}
+  .block{padding:64px 0}
+  .count-strip{padding:20px 16px;gap:16px;margin-bottom:34px}
+  .count-strip .lbl b{font-size:17px}
+  .clock{width:100%;justify-content:space-between;gap:7px}
+  .clock .u{flex:1;min-width:0;padding:11px 4px}
+  .clock .u span{font-size:26px}
+  .clock .u small{font-size:9px}
+  .head{align-items:flex-start;margin-bottom:28px}
+  .head p{font-size:14px}
+  .rail{grid-auto-columns:minmax(76vw,1fr);gap:14px}
+  .poster.season-trailer{aspect-ratio:16/10}
+  .band{margin:0 14px;padding:44px 20px;border-radius:20px}
+  .band .btn{width:100%;justify-content:center;padding-inline:14px}
+  .foot{align-items:flex-start;flex-direction:column}
+  .foot .cols{gap:10px 18px;flex-wrap:wrap}
+  .legal{font-size:12px}
+  footer{padding:42px 0 30px;margin-top:64px}
+  .modal{padding:16px}
+  .modal .box{width:min(880px,100%,calc((100dvh - 32px)*16/9));border-radius:12px}
+  .modal .close{top:8px;right:8px}
+}
+@media(max-width:360px){
+  .wrap{padding-inline:14px}
+  .nav{padding-inline:14px}
+  .title{font-size:46px}
+  .meta-row{gap:8px}
+  .meta .n{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -216,7 +266,8 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 <!-- ============ NAV ============ -->
 <nav class="nav">
   <div class="brand"><span class="dot"></span>ONIRA</div>
-  <div class="nav-links">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  <div class="nav-links" id="navLinks">
     <a href="#episodios">Episódios</a>
     <a href="#previa">Prévia</a>
     <a href="#acesso">Acesso antecipado</a>
@@ -280,8 +331,8 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 <!-- ============ PREVIEW ============ -->
 <section class="block" id="previa">
   <div class="wrap">
-    <div class="head rv"><h2>Prévia da temporada</h2><p>Dois minutos do que vem por aí. Sem spoiler do final — prometo.</p></div>
-    <div class="poster rv" style="aspect-ratio:16/7;transform:none;max-width:none" onclick="openModal()">
+    <div class="head rv"><h2>Prévia da temporada</h2><p>Assista a um trecho de “Caçadores do Véu” em qualquer tela.</p></div>
+    <div class="poster rv season-trailer" onclick="openModal()">
       <div class="art"></div><div class="scan"></div>
       <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
       <div class="badge">Trailer oficial</div>
@@ -329,17 +380,28 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="box">
     <button class="close" onclick="closeModal()" aria-label="Fechar">×</button>
-    <div class="scene">
-      <div>
-        <div class="ring"></div>
-        <h4>Prévia de “Caçadores do Véu”</h4>
-        <p>Aqui vai o seu trailer. Troque este bloco pelo embed do seu vídeo (YouTube, Vimeo ou arquivo .mp4) no código.</p>
-      </div>
-    </div>
+    <video id="previewVideo" controls playsinline preload="metadata" aria-label="Prévia de Caçadores do Véu">
+      <source src="attached_assets/Cap_351_-_paginas_9_e_10_(Happy_Wan)_1797208811111.mp4" type="video/mp4">
+      Seu navegador não consegue reproduzir este vídeo.
+    </video>
   </div>
 </div>
 
 <script>
+/* Menu compacto para telas menores */
+var navToggle = document.querySelector('.menu-toggle');
+var navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click',function(){
+  var isOpen=navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded',String(isOpen));
+});
+navLinks.querySelectorAll('a').forEach(function(link){
+  link.addEventListener('click',function(){
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded','false');
+  });
+});
+
 /* ======= TROQUE AQUI PELO SEU BOT DO TELEGRAM ======= */
 var TELEGRAM_URL = "https://t.me/seu_bot_aqui";
 
@@ -402,8 +464,18 @@ function tick(){
 tick(); setInterval(tick,1000);
 
 /* ======= modal ======= */
-function openModal(){document.getElementById('modal').classList.add('open')}
-function closeModal(){document.getElementById('modal').classList.remove('open')}
+function openModal(){
+  document.getElementById('modal').classList.add('open');
+  var video=document.getElementById('previewVideo');
+  var playback=video.play();
+  if(playback&&playback.catch)playback.catch(function(){});
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  var video=document.getElementById('previewVideo');
+  video.pause();
+  video.currentTime=0;
+}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
 
 /* ======= reveal no scroll ======= */
