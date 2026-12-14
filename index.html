@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ONIRA — Caçadores do Véu</title>
+<title>Hunter+ — Caçadores do Véu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ============ ONIRA — tokens ============ */
+/* ============ Hunter+ — tokens ============ */
 :root{
   --ink:#08070d;
   --ink-2:#0e0c18;
@@ -49,8 +49,9 @@ body::after{
   position:fixed;top:0;left:0;right:0;z-index:100;
   display:flex;align-items:center;justify-content:space-between;
   padding:18px 24px;
-  background:linear-gradient(180deg,rgba(8,7,13,.85),rgba(8,7,13,0));
-  backdrop-filter:blur(6px);
+  background:rgba(8,7,13,.78);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
 }
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:19px}
 .brand .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--amber-hot),var(--amber));box-shadow:0 0 18px var(--amber)}
@@ -74,7 +75,8 @@ body::after{
 /* ============ hero ============ */
 .hero{position:relative;min-height:clamp(620px,78vh,780px);display:flex;align-items:center;padding:120px 0 60px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:0}
-.hero-bg .hero-image{position:absolute;inset:120px 0 0;background:url("assets/onira-hero-background.webp") center/cover no-repeat}
+.hero-bg .hero-image{position:absolute;inset:120px 0 0;background:url("assets/onira-hero-background.webp") center/cover no-repeat;
+  transition:opacity .5s ease}
 .hero-bg .hero-background-video{position:absolute;top:120px;left:0;width:100%;height:calc(100% - 120px);object-fit:cover;
   opacity:0;filter:brightness(.68) saturate(.88);transition:opacity .5s ease;pointer-events:none}
 .hero-bg .hero-video-shade{position:absolute;inset:120px 0 0;opacity:0;pointer-events:none;transition:opacity .5s ease;
@@ -82,9 +84,11 @@ body::after{
 .hero-bg .hero-image::after{content:"";position:absolute;inset:0;
   background:linear-gradient(90deg,rgba(8,7,13,.82),rgba(8,7,13,.58) 54%,rgba(8,7,13,.32)),
     linear-gradient(180deg,rgba(8,7,13,.14),rgba(8,7,13,.3))}
-.hero.preview-playing .hero-image,.hero.preview-ended .hero-image{opacity:0}
-.hero.preview-playing .hero-background-video,.hero.preview-ended .hero-background-video{opacity:.78}
-.hero.preview-playing .hero-video-shade,.hero.preview-ended .hero-video-shade{opacity:1}
+.hero.preview-playing .hero-image{opacity:0}
+.hero.preview-playing .hero-background-video{opacity:.78}
+.hero.preview-playing .hero-video-shade{opacity:1}
+.hero.preview-ended .hero-image{opacity:1}
+.hero.preview-ended .hero-background-video,.hero.preview-ended .hero-video-shade{opacity:0}
 .hero-bg .glow-a{position:absolute;width:70vw;height:70vw;top:-25vw;right:-15vw;border-radius:50%;
   background:radial-gradient(circle,rgba(255,106,26,.5),rgba(255,106,26,0) 60%);filter:blur(30px)}
 .hero-bg .glow-b{position:absolute;width:60vw;height:60vw;bottom:-25vw;left:-20vw;border-radius:50%;
@@ -288,7 +292,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 
 <!-- ============ NAV ============ -->
 <nav class="nav">
-  <div class="brand"><span class="dot"></span>ONIRA</div>
+  <div class="brand"><span class="dot"></span>Hunter+</div>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
   <div class="nav-links" id="navLinks">
     <a href="#episodios">Episódios</a>
@@ -302,7 +306,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 <header class="hero">
   <div class="hero-bg">
     <div class="hero-image"></div>
-    <video class="hero-background-video" id="heroPreviewVideo" muted playsinline preload="none" poster="assets/onira-video-preview-wide.jpg" aria-hidden="true">
+    <video class="hero-background-video" id="heroPreviewVideo" playsinline preload="none" poster="assets/onira-video-preview-wide.jpg" aria-hidden="true">
       <source src="attached_assets/Cap_351_-_paginas_9_e_10_(Happy_Wan)_1797208811111.mp4" type="video/mp4">
     </video>
     <div class="hero-video-shade"></div>
@@ -387,7 +391,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div class="brand"><span class="dot"></span>ONIRA</div>
+      <div class="brand"><span class="dot"></span>Hunter+</div>
       <div class="cols">
         <a href="#episodios">Episódios</a>
         <a href="#previa">Prévia</a>
@@ -395,7 +399,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
         <a class="tgbtn" href="#">Telegram</a>
       </div>
     </div>
-    <p class="legal">ONIRA é uma plataforma de animes originais. “Caçadores do Véu” é uma obra original da ONIRA. Todos os personagens e episódios são ficção. © 2026 ONIRA.</p>
+    <p class="legal">Hunter+ é uma plataforma de animes originais. “Caçadores do Véu” é uma obra original da Hunter+. Todos os personagens e episódios são ficção. © 2026 Hunter+.</p>
   </div>
 </footer>
 
@@ -501,7 +505,7 @@ heroSection.addEventListener('touchmove',revealHeroPlay,{passive:true});
 function finishHeroPreview(){
   if(heroSection.classList.contains('preview-ended'))return;
   heroPreviewVideo.pause();
-  heroPreviewVideo.currentTime=previewLimit;
+  heroPreviewVideo.currentTime=0;
   heroSection.classList.remove('preview-playing');
   heroSection.classList.add('preview-ended');
 }
@@ -512,6 +516,8 @@ function playHeroPreview(){
   heroSection.classList.remove('controls-visible');
   window.clearTimeout(heroControlsTimer);
   heroSection.classList.add('preview-playing');
+  heroPreviewVideo.muted=false;
+  heroPreviewVideo.volume=1;
   var playback=heroPreviewVideo.play();
   if(playback&&playback.catch){
     playback.catch(function(){
