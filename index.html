@@ -74,16 +74,24 @@ body::after{
 /* ============ hero ============ */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 60px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:0}
-.hero-bg .hero-image{position:absolute;inset:120px 0 0;background:url("assets/onira-hero-background.webp") center top/100% auto no-repeat}
+.hero-bg .hero-image{position:absolute;inset:120px 0 0;background:url("assets/onira-hero-background.webp") center/cover no-repeat}
 .hero-bg .hero-image::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,rgba(8,7,13,.78),rgba(8,7,13,.54) 54%,rgba(8,7,13,.24)),
-    linear-gradient(180deg,rgba(8,7,13,.18),rgba(8,7,13,.12) 42%,var(--ink) 100%)}
+  background:linear-gradient(90deg,rgba(8,7,13,.82),rgba(8,7,13,.58) 54%,rgba(8,7,13,.32)),
+    linear-gradient(180deg,rgba(8,7,13,.14),rgba(8,7,13,.3))}
 .hero-bg .glow-a{position:absolute;width:70vw;height:70vw;top:-25vw;right:-15vw;border-radius:50%;
   background:radial-gradient(circle,rgba(255,106,26,.5),rgba(255,106,26,0) 60%);filter:blur(30px)}
 .hero-bg .glow-b{position:absolute;width:60vw;height:60vw;bottom:-25vw;left:-20vw;border-radius:50%;
   background:radial-gradient(circle,rgba(84,40,255,.45),rgba(84,40,255,0) 62%);filter:blur(30px)}
 .hero-bg .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,transparent 35%,var(--ink) 92%)}
-.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;width:100%}
+.hero-grid{position:relative;z-index:2;width:100%;padding:0 clamp(24px,5vw,76px)}
+.hero-copy{max-width:720px}
+.hero-play{position:absolute;top:50%;right:14%;display:grid;place-items:center;width:84px;height:84px;
+  border:1px solid rgba(255,255,255,.42);border-radius:50%;color:#fff;background:rgba(8,7,13,.46);
+  backdrop-filter:blur(5px);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(-50%) scale(.88);
+  transition:opacity .22s ease,transform .22s ease,background .22s ease}
+.hero-play svg{width:28px;height:28px;margin-left:4px;fill:currentColor}
+.hero:hover .hero-play,.hero:focus-within .hero-play{opacity:1;pointer-events:auto;transform:translateY(-50%) scale(1)}
+.hero-play:hover{background:rgba(255,106,26,.9);transform:translateY(-50%) scale(1.08)}
 
 .kicker{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;
   background:rgba(255,106,26,.12);border:1px solid rgba(255,106,26,.3);color:var(--amber-hot);
@@ -220,7 +228,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
   .nav-links.open{opacity:1;visibility:visible;transform:translateY(0)}
   .nav-links a{padding:11px 12px;border-radius:10px}
   .nav-links .btn{justify-content:center;margin-top:5px}
-  .hero-grid{grid-template-columns:1fr;gap:38px}
+  .hero-play{right:9%}
   .poster{max-width:340px;margin:0 auto}
   .how{grid-template-columns:1fr}
 }
@@ -228,14 +236,17 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
   .wrap{padding-inline:18px}
   .nav{padding:12px 18px}
   .hero{min-height:auto;padding:112px 0 54px}
-  .hero-bg .hero-image{inset:110px 0 0;background-size:auto 360px;background-position:center top}
-  .hero-bg .hero-image::after{background:linear-gradient(90deg,rgba(8,7,13,.82),rgba(8,7,13,.68) 65%,rgba(8,7,13,.54)),
-    linear-gradient(180deg,rgba(8,7,13,.2),rgba(8,7,13,.3) 44%,var(--ink) 100%)}
-  .hero-grid{gap:30px}
+  .hero-bg .hero-image{inset:110px 0 0;background-position:center 40%}
+  .hero-bg .hero-image::after{background:linear-gradient(90deg,rgba(8,7,13,.86),rgba(8,7,13,.72) 65%,rgba(8,7,13,.56)),
+    linear-gradient(180deg,rgba(8,7,13,.18),rgba(8,7,13,.4))}
+  .hero-grid{padding:0 18px}
   .title{font-size:clamp(48px,14vw,76px)}
   .logline{font-size:16px}
   .hero-cta{align-items:stretch}
   .hero-cta .btn{width:100%;justify-content:center}
+  .hero-play{position:relative;top:auto;right:auto;width:62px;height:62px;margin:24px 0 0;
+    opacity:1;pointer-events:auto;transform:none}
+  .hero-play:hover{transform:scale(1.05)}
   .meta-row{justify-content:space-between;gap:12px}
   .meta .n{font-size:18px}
   .meta .k{font-size:11px}
@@ -293,29 +304,22 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
   <div class="hero-bg">
     <div class="hero-image"></div><div class="glow-a"></div><div class="glow-b"></div><div class="vignette"></div>
   </div>
-  <div class="wrap hero-grid">
+  <div class="hero-grid">
     <div class="hero-copy">
       <span class="kicker rv"><span class="pulse"></span>Episódio novo toda sexta, antes de todo mundo</span>
       <h1 class="title rv"><span class="l1">Caçadores</span><span class="l2">do Véu</span></h1>
       <p class="logline rv">Quando o Véu rasga e as feras atravessam, só os caçadores ficam entre o mundo e o fim. <b>Assista aos episódios em primeira mão</b>, direto no Telegram — semanas antes do lançamento oficial.</p>
       <div class="hero-cta rv">
         <a class="btn btn-primary tgbtn" href="#"><svg class="tg" viewBox="0 0 24 24" fill="#1b0a00"><path d="M21.9 4.3 2.6 11.7c-1.1.4-1.1 1.6-.2 1.9l4.9 1.5 1.9 5.9c.3.8 1 .9 1.6.3l2.7-2.6 4.9 3.6c.9.5 1.6.2 1.8-.9l3.3-15.5c.3-1.3-.5-1.9-1.6-1.6Z"/></svg>Desbloquear o episódio novo</a>
-        <button class="btn btn-ghost" onclick="openModal()">Ver prévia</button>
       </div>
       <div class="meta-row rv">
         <div class="meta"><span class="n">4.9<span class="star">★</span></span><span class="k">nota dos fãs</span></div>
         <div class="meta"><span class="n">+128 mil</span><span class="k">na comunidade</span></div>
         <div class="meta"><span class="n">12</span><span class="k">episódios lançados</span></div>
       </div>
-    </div>
-    <div class="hero-art rv">
-      <div class="poster has-video-frame" onclick="openModal()">
-        <div class="art"></div><div class="scan"></div>
-        <span class="badge">Temporada 1</span>
-        <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        <div class="ptitle">Caçadores<br>do Véu</div>
-        <div class="ptag">Ação · Fantasia sombria</div>
-      </div>
+      <button class="hero-play" type="button" onclick="openModal()" aria-label="Reproduzir a prévia do vídeo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
     </div>
   </div>
 </header>
