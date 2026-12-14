@@ -72,12 +72,19 @@ body::after{
 .tg{width:17px;height:17px;flex:none}
 
 /* ============ hero ============ */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 60px;overflow:hidden}
+.hero{position:relative;min-height:clamp(620px,78vh,780px);display:flex;align-items:center;padding:120px 0 60px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:0}
 .hero-bg .hero-image{position:absolute;inset:120px 0 0;background:url("assets/onira-hero-background.webp") center/cover no-repeat}
+.hero-bg .hero-background-video{position:absolute;top:120px;left:0;width:100%;height:calc(100% - 120px);object-fit:cover;
+  opacity:0;filter:brightness(.68) saturate(.88);transition:opacity .5s ease;pointer-events:none}
+.hero-bg .hero-video-shade{position:absolute;inset:120px 0 0;opacity:0;pointer-events:none;transition:opacity .5s ease;
+  background:linear-gradient(90deg,rgba(8,7,13,.82),rgba(8,7,13,.58) 54%,rgba(8,7,13,.32)),linear-gradient(180deg,rgba(8,7,13,.14),rgba(8,7,13,.3))}
 .hero-bg .hero-image::after{content:"";position:absolute;inset:0;
   background:linear-gradient(90deg,rgba(8,7,13,.82),rgba(8,7,13,.58) 54%,rgba(8,7,13,.32)),
     linear-gradient(180deg,rgba(8,7,13,.14),rgba(8,7,13,.3))}
+.hero.preview-playing .hero-image,.hero.preview-ended .hero-image{opacity:0}
+.hero.preview-playing .hero-background-video,.hero.preview-ended .hero-background-video{opacity:.78}
+.hero.preview-playing .hero-video-shade,.hero.preview-ended .hero-video-shade{opacity:1}
 .hero-bg .glow-a{position:absolute;width:70vw;height:70vw;top:-25vw;right:-15vw;border-radius:50%;
   background:radial-gradient(circle,rgba(255,106,26,.5),rgba(255,106,26,0) 60%);filter:blur(30px)}
 .hero-bg .glow-b{position:absolute;width:60vw;height:60vw;bottom:-25vw;left:-20vw;border-radius:50%;
@@ -90,8 +97,17 @@ body::after{
   backdrop-filter:blur(5px);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(-50%) scale(.88);
   transition:opacity .22s ease,transform .22s ease,background .22s ease}
 .hero-play svg{width:28px;height:28px;margin-left:4px;fill:currentColor}
+.hero-play .pause-icon{display:none}
 .hero:hover .hero-play,.hero:focus-within .hero-play{opacity:1;pointer-events:auto;transform:translateY(-50%) scale(1)}
+.hero.preview-playing .hero-play{opacity:1;pointer-events:auto;transform:translateY(-50%) scale(1)}
+.hero.preview-playing .hero-play .play-icon{display:none}
+.hero.preview-playing .hero-play .pause-icon{display:block}
+.hero.preview-ended .hero-play{display:none}
 .hero-play:hover{background:rgba(255,106,26,.9);transform:translateY(-50%) scale(1.08)}
+.preview-end-cta{display:none;margin-top:18px;max-width:100%;white-space:normal;text-align:center}
+.hero.preview-ended .preview-end-cta{display:inline-flex}
+.preview-error-message{display:none;color:#ffd1c2;font-size:14px;margin-top:14px}
+.hero.preview-error .preview-error-message{display:block}
 
 .kicker{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;
   background:rgba(255,106,26,.12);border:1px solid rgba(255,106,26,.3);color:var(--amber-hot);
@@ -201,20 +217,6 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 .foot .cols a:hover{color:var(--white)}
 .legal{color:var(--fog-dim);font-size:12.5px;margin-top:26px;max-width:70ch}
 
-/* ============ modal ============ */
-.modal{position:fixed;inset:0;z-index:200;display:none;place-items:center;padding:24px;background:rgba(4,3,8,.82);backdrop-filter:blur(8px)}
-.modal.open{display:grid}
-.modal .box{width:min(880px,100%);aspect-ratio:16/9;border-radius:18px;overflow:hidden;position:relative;border:1px solid var(--line);
-  background:radial-gradient(circle at 30% 30%,rgba(255,176,32,.4),transparent 45%),radial-gradient(circle at 70% 70%,rgba(84,40,255,.5),transparent 50%),#0b0a1a}
-.modal .box .scene{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px}
-.modal .box .scene .ring{width:90px;height:90px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:var(--amber);animation:spin 1.3s linear infinite;margin:0 auto 20px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.modal .box .scene h4{font-family:"Anton";font-size:26px;text-transform:uppercase;margin-bottom:8px}
-.modal .box .scene p{color:var(--fog);font-size:14px;max-width:44ch}
-.modal .box video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
-.modal .close{position:absolute;top:18px;right:18px;z-index:5;background:rgba(0,0,0,.5);border:1px solid var(--line);color:#fff;
-  width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:20px}
-
 /* ============ reveal ============ */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
@@ -237,6 +239,8 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
   .nav{padding:12px 18px}
   .hero{min-height:auto;padding:112px 0 54px}
   .hero-bg .hero-image{inset:110px 0 0;background-position:center 40%}
+  .hero-bg .hero-background-video{top:110px;height:calc(100% - 110px)}
+  .hero-bg .hero-video-shade{top:110px}
   .hero-bg .hero-image::after{background:linear-gradient(90deg,rgba(8,7,13,.86),rgba(8,7,13,.72) 65%,rgba(8,7,13,.56)),
     linear-gradient(180deg,rgba(8,7,13,.18),rgba(8,7,13,.4))}
   .hero-grid{padding:0 18px}
@@ -247,6 +251,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
   .hero-play{position:relative;top:auto;right:auto;width:62px;height:62px;margin:24px 0 0;
     opacity:1;pointer-events:auto;transform:none}
   .hero-play:hover{transform:scale(1.05)}
+  .hero.preview-playing .hero-play{transform:none}
   .meta-row{justify-content:space-between;gap:12px}
   .meta .n{font-size:18px}
   .meta .k{font-size:11px}
@@ -267,9 +272,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
   .foot .cols{gap:10px 18px;flex-wrap:wrap}
   .legal{font-size:12px}
   footer{padding:42px 0 30px;margin-top:64px}
-  .modal{padding:16px}
-  .modal .box{width:min(880px,100%,calc((100dvh - 32px)*16/9));border-radius:12px}
-  .modal .close{top:8px;right:8px}
+  .preview-end-cta{width:100%;justify-content:center;padding-inline:14px}
 }
 @media(max-width:360px){
   .wrap{padding-inline:14px}
@@ -302,7 +305,12 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 <!-- ============ HERO ============ -->
 <header class="hero">
   <div class="hero-bg">
-    <div class="hero-image"></div><div class="glow-a"></div><div class="glow-b"></div><div class="vignette"></div>
+    <div class="hero-image"></div>
+    <video class="hero-background-video" id="heroPreviewVideo" muted playsinline preload="none" poster="assets/onira-video-preview-wide.jpg" aria-hidden="true">
+      <source src="attached_assets/Cap_351_-_paginas_9_e_10_(Happy_Wan)_1797208811111.mp4" type="video/mp4">
+    </video>
+    <div class="hero-video-shade"></div>
+    <div class="glow-a"></div><div class="glow-b"></div><div class="vignette"></div>
   </div>
   <div class="hero-grid">
     <div class="hero-copy">
@@ -317,9 +325,12 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
         <div class="meta"><span class="n">+128 mil</span><span class="k">na comunidade</span></div>
         <div class="meta"><span class="n">12</span><span class="k">episódios lançados</span></div>
       </div>
-      <button class="hero-play" type="button" onclick="openModal()" aria-label="Reproduzir a prévia do vídeo">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <button class="hero-play" type="button" onclick="toggleHeroPreview()" aria-label="Reproduzir a prévia do vídeo">
+        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
       </button>
+      <a class="btn btn-primary tgbtn preview-end-cta" href="#" aria-live="polite">Aproveite tudo no nosso grupo do Telegram</a>
+      <p class="preview-error-message" id="previewError" aria-live="polite">Não foi possível carregar a prévia. Tente novamente.</p>
     </div>
   </div>
 </header>
@@ -349,7 +360,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 <section class="block" id="previa">
   <div class="wrap">
     <div class="head rv"><h2>Prévia da temporada</h2><p>Assista a um trecho de “Caçadores do Véu” em qualquer tela.</p></div>
-    <div class="poster rv season-trailer has-video-frame" onclick="openModal()">
+    <div class="poster rv season-trailer has-video-frame" onclick="startHeroPreviewFromSection()">
       <div class="art"></div><div class="scan"></div>
       <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
       <div class="badge">Trailer oficial</div>
@@ -392,17 +403,6 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
     <p class="legal">ONIRA é uma plataforma de animes originais. “Caçadores do Véu” é uma obra original da ONIRA. Todos os personagens e episódios são ficção. © 2026 ONIRA.</p>
   </div>
 </footer>
-
-<!-- ============ MODAL ============ -->
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
-  <div class="box">
-    <button class="close" onclick="closeModal()" aria-label="Fechar">×</button>
-    <video id="previewVideo" controls playsinline preload="metadata" poster="assets/onira-video-preview-wide.jpg" aria-label="Prévia de Caçadores do Véu">
-      <source src="attached_assets/Cap_351_-_paginas_9_e_10_(Happy_Wan)_1797208811111.mp4" type="video/mp4">
-      Seu navegador não consegue reproduzir este vídeo.
-    </video>
-  </div>
-</div>
 
 <script>
 /* Menu compacto para telas menores */
@@ -480,20 +480,65 @@ function tick(){
 }
 tick(); setInterval(tick,1000);
 
-/* ======= modal ======= */
-function openModal(){
-  document.getElementById('modal').classList.add('open');
-  var video=document.getElementById('previewVideo');
-  var playback=video.play();
-  if(playback&&playback.catch)playback.catch(function(){});
+/* ======= prévia no fundo, limitada a 30 segundos ======= */
+var heroSection=document.querySelector('.hero');
+var heroPreviewVideo=document.getElementById('heroPreviewVideo');
+var heroPlayButton=document.querySelector('.hero-play');
+var previewLimit=30;
+
+function finishHeroPreview(){
+  if(heroSection.classList.contains('preview-ended'))return;
+  heroPreviewVideo.pause();
+  heroPreviewVideo.currentTime=previewLimit;
+  heroSection.classList.remove('preview-playing');
+  heroSection.classList.add('preview-ended');
 }
-function closeModal(){
-  document.getElementById('modal').classList.remove('open');
-  var video=document.getElementById('previewVideo');
-  video.pause();
-  video.currentTime=0;
+
+function playHeroPreview(){
+  if(heroSection.classList.contains('preview-ended'))return;
+  heroSection.classList.remove('preview-error');
+  heroSection.classList.add('preview-playing');
+  var playback=heroPreviewVideo.play();
+  if(playback&&playback.catch){
+    playback.catch(function(){
+      heroSection.classList.remove('preview-playing');
+      heroSection.classList.add('preview-error');
+      heroPlayButton.setAttribute('aria-label','Reproduzir a prévia do vídeo');
+    });
+  }
+  heroPlayButton.setAttribute('aria-label','Pausar a prévia do vídeo');
 }
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+
+function toggleHeroPreview(){
+  if(heroSection.classList.contains('preview-ended'))return;
+  if(heroPreviewVideo.paused){
+    playHeroPreview();
+  }else{
+    heroPreviewVideo.pause();
+    heroSection.classList.remove('preview-playing');
+    heroPlayButton.setAttribute('aria-label','Retomar a prévia do vídeo');
+  }
+}
+
+function startHeroPreviewFromSection(){
+  if(heroSection.classList.contains('preview-ended')){
+    heroSection.classList.remove('preview-ended');
+    heroPreviewVideo.currentTime=0;
+  }
+  playHeroPreview();
+  heroSection.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+heroPreviewVideo.addEventListener('timeupdate',function(){
+  if(heroPreviewVideo.currentTime>=previewLimit)finishHeroPreview();
+});
+heroPreviewVideo.addEventListener('ended',finishHeroPreview);
+heroPreviewVideo.addEventListener('error',function(){
+  if(!heroSection.classList.contains('preview-ended')){
+    heroSection.classList.remove('preview-playing');
+    heroSection.classList.add('preview-error');
+  }
+});
 
 /* ======= reveal no scroll ======= */
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
