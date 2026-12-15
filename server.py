@@ -51,6 +51,9 @@ class RangeRequestHandler(SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header("Accept-Ranges", "bytes")
+        requested_path = urlsplit(self.path).path.lower()
+        if requested_path == "/" or requested_path.endswith(".html"):
+            self.send_header("Cache-Control", "no-store")
         super().end_headers()
 
     def copyfile(self, source, outputfile):
