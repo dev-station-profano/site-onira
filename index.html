@@ -3,26 +3,27 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Hunter+ — Caçadores do Véu</title>
+<title>Hunter+ — Hunter × Hunter</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/hunter-x-hunter-logo.png" type="image/png">
 <style>
 /* ============ Hunter+ — tokens ============ */
 :root{
-  --ink:#08070d;
-  --ink-2:#0e0c18;
-  --panel:#141124;
-  --veil:#1b1736;
-  --line:rgba(255,255,255,.08);
-  --amber:#ff6a1a;
-  --amber-hot:#ffb020;
-  --cyan:#36e2ff;
-  --white:#f7f5ff;
-  --fog:#a9a5be;
-  --fog-dim:#6f6a86;
-  --maxw:1200px;
-  --nav-height:83px;
+  --ink:#080610;
+  --ink-2:#100b1b;
+  --panel:#171126;
+  --veil:#2a1b43;
+  --line:rgba(229,213,255,.12);
+  --amber:#8b2dff;
+  --amber-hot:#c383ff;
+  --cyan:#e6d6ff;
+  --white:#fbf8ff;
+  --fog:#c0b5cf;
+  --fog-dim:#837692;
+  --maxw:1280px;
+  --nav-height:72px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -314,24 +315,252 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
   .rv{opacity:1;transform:none}
 }
 :focus-visible{outline:2px solid var(--amber-hot);outline-offset:3px;border-radius:4px}
+
+/* Hunter+ — midnight screening room */
+body{background:#080610;color:#fbf8ff;font-family:"Sora",sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 4%,rgba(101,37,169,.13),transparent 38%),radial-gradient(ellipse at 8% 62%,rgba(73,28,117,.11),transparent 37%)}
+.nav{height:var(--nav-height);padding:0 clamp(18px,4vw,58px);background:rgba(8,6,16,.84);border-bottom:1px solid rgba(211,178,255,.12);backdrop-filter:blur(18px)}
+.brand{gap:9px;font-size:16px;letter-spacing:.08em;font-weight:800}
+.brand .dot{width:27px;height:27px;border-radius:7px;background:linear-gradient(145deg,#c571ff,#6d16e5);box-shadow:none;position:relative}
+.brand .dot:after{content:"H";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:18px;font-weight:800}
+.brand-plus{color:#bd6cff;margin-left:-7px}
+.nav-links{gap:clamp(14px,2.4vw,34px)}
+.nav-links a{font-size:12px;color:#c3b9d1;white-space:nowrap}
+.nav-links a.nav-current{color:#fff;background:rgba(120,41,229,.28);padding:8px 13px;border-radius:8px}
+.nav-links .tgbtn{display:flex;width:36px;height:36px;justify-content:center;padding:0;border-radius:50%;font-size:0;background:#7720d5;color:#fff;box-shadow:none}
+.nav-links .tgbtn .tg{width:17px;height:17px;background:transparent;padding:0}
+.search-control{height:36px;width:176px;display:flex;align-items:center;gap:8px;padding:0 11px;border:1px solid rgba(222,202,255,.17);border-radius:999px;background:rgba(255,255,255,.035);color:#d6cbe2}
+.search-control input{width:100%;min-width:0;color:var(--white);font:400 11px "Sora",sans-serif;background:transparent;border:0;outline:0}
+.search-control input::placeholder{color:#9488a3}
+.search-control svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}
+.menu-toggle{border-radius:8px;background:rgba(255,255,255,.05)}
+.hero{min-height:clamp(590px,71vw,770px);padding:calc(var(--nav-height) + 45px) 0 54px;align-items:flex-start}
+.hero-bg .hero-image{inset:var(--nav-height) 0 0;background-position:center 38%;background-size:cover}
+.hero-bg .hero-image::after{background:linear-gradient(90deg,rgba(8,6,16,.94) 0%,rgba(8,6,16,.78) 31%,rgba(8,6,16,.25) 66%,rgba(8,6,16,.1) 100%),linear-gradient(0deg,#080610 0%,transparent 38%,rgba(8,6,16,.13) 100%)}
+.hero-bg .glow-a{width:42vw;height:42vw;top:-20vw;right:13vw;background:radial-gradient(circle,rgba(114,39,211,.28),transparent 66%)}
+.hero-bg .glow-b{width:48vw;height:42vw;bottom:-23vw;left:-10vw;background:radial-gradient(circle,rgba(87,34,146,.24),transparent 68%)}
+.hero-bg .vignette{background:linear-gradient(0deg,#080610 0%,transparent 24%),radial-gradient(ellipse at 65% 40%,transparent 25%,rgba(8,6,16,.24) 100%)}
+.hero-grid{padding:0 clamp(24px,5.3vw,78px)}
+.hero-copy{max-width:500px;padding-top:clamp(30px,6vw,92px)}
+.kicker{padding:6px 12px;margin-bottom:22px;background:rgba(91,27,171,.4);border:1px solid rgba(181,108,255,.34);color:#e4caff;font-size:10px;letter-spacing:.1em}
+.kicker .pulse{background:#ca83ff}
+.hero-logo-wrap{margin:0 0 18px}
+.hero-logo{width:min(100%,385px);filter:drop-shadow(0 8px 22px rgba(0,0,0,.7))}
+.logline{max-width:40ch;margin-bottom:24px;color:#e4ddea;font-size:14px;line-height:1.7;font-weight:400;text-shadow:0 2px 10px #080610}
+.hero-cta{gap:11px}
+.btn{font-size:12px;padding:11px 18px;border-radius:9px}
+.btn-primary{background:linear-gradient(105deg,#8a20f2,#6512d0);color:#fff;box-shadow:0 7px 25px rgba(121,27,225,.3)}
+.btn-primary:hover{transform:translateY(-2px);background:linear-gradient(105deg,#a448ff,#7218e4);box-shadow:0 9px 26px rgba(121,27,225,.32)}
+.hero-cta .btn-primary svg{width:17px;height:17px;fill:currentColor}
+.btn-ghost{border-color:rgba(227,214,243,.48);background:rgba(10,7,17,.47);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.info-mark{display:grid;place-items:center;width:15px;height:15px;border:1.4px solid currentColor;border-radius:50%;font:600 10px Georgia,serif}
+.meta-row{display:none}
+.hero-play{top:47%;left:72%;width:70px;height:70px;border-color:rgba(255,255,255,.6);background:rgba(30,13,50,.42)}
+.hero-play:hover{background:rgba(122,26,225,.86)}
+.hero .preview-error-message{color:#f2d9ff}
+.block{padding:65px 0}
+#episodios{padding-top:18px}
+.wrap{max-width:var(--maxw);padding-inline:clamp(20px,3.6vw,52px)}
+.head{margin-bottom:22px}
+.head h2,.band h2{font-family:"Anton",sans-serif;letter-spacing:.015em}
+.head h2{font-size:clamp(27px,3.5vw,38px);line-height:1}
+.head p{font-size:12px;color:#a99bb7;max-width:34ch}
+.eyebrow{display:block;margin-bottom:8px;color:#c17aff;font-size:9px;letter-spacing:.18em;font-weight:700}
+.count-strip{margin:4px 0 34px;padding:20px 24px;border:1px solid rgba(197,137,255,.23);border-radius:14px;background:linear-gradient(110deg,rgba(44,20,71,.94),rgba(17,11,29,.96));box-shadow:inset 0 1px rgba(255,255,255,.03);min-height:108px}
+.launch-copy{display:flex;flex-direction:column;gap:3px}
+.launch-label{font-size:9px;letter-spacing:.13em;color:#d0a3ff;font-weight:700}
+.launch-copy strong{font-size:18px;letter-spacing:-.025em}
+.launch-copy>span:last-child{font-size:11px;color:#a99bb7}
+.launch-status{display:flex;align-items:center;gap:10px;border:1px solid rgba(212,186,238,.18);border-radius:999px;padding:10px 15px;color:#ded2e9;font-size:11px;background:rgba(4,3,8,.22)}
+.launch-action{white-space:nowrap}
+.launch-action svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#bc7aff;box-shadow:0 0 10px rgba(188,122,255,.8)}
+.clock{display:none}
+.rail{grid-auto-columns:minmax(220px,1fr);gap:16px;padding:3px 2px 13px}
+.rail::-webkit-scrollbar{height:4px}.rail::-webkit-scrollbar-thumb{background:#492568}
+.ep{min-width:0}
+.ep .thumb{aspect-ratio:16/9;border-radius:10px;border-color:rgba(218,195,243,.14);background:#161020}
+.ep .thumb .g{background-image:radial-gradient(circle at 75% 18%,rgba(147,72,255,.35),transparent 39%),linear-gradient(145deg,#2a1739,#0e0b16)!important}
+.ep:nth-child(3n + 2) .thumb .g{background-image:radial-gradient(circle at 20% 70%,rgba(203,97,225,.26),transparent 40%),linear-gradient(145deg,#25132f,#0e0b16)!important}
+.ep:nth-child(3n) .thumb .g{background-image:radial-gradient(circle at 70% 70%,rgba(92,73,211,.35),transparent 43%),linear-gradient(145deg,#17142e,#0e0b16)!important}
+.ep .scan{opacity:.32}
+.ep .num{top:9px;left:10px;font-family:"Sora",sans-serif;font-size:10px;font-weight:700;letter-spacing:.08em;border:1px solid rgba(255,255,255,.2);border-radius:5px;background:rgba(9,6,15,.68);padding:4px 7px}
+.ep .lock{top:auto;left:10px;right:auto;bottom:10px;background:rgba(123,40,213,.92);color:#fff;font-size:0;padding:5px 8px;border-radius:5px}
+.ep .lock::after{content:"Acesso antecipado";font-size:9px}
+.ep .over{background:rgba(12,7,20,.35)}
+.ep .over .pbtn{font-size:11px;padding:8px 13px;background:#f8f1ff;color:#27113a}
+.ep h3{margin:11px 0 2px;font-size:13px;font-weight:600}
+.ep .dur{font-size:10px;color:#988aa5}
+#previa{padding-top:68px}
+.poster.season-trailer{aspect-ratio:2.2/1;border-radius:14px;border-color:rgba(208,164,255,.25);box-shadow:0 28px 70px -40px rgba(128,48,225,.4);cursor:pointer}
+.poster.season-trailer .art{background-position:center 38%}
+.poster.season-trailer:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,6,20,.32),transparent 68%),linear-gradient(0deg,rgba(10,5,17,.3),transparent 50%)}
+.poster .play{z-index:1;width:62px;height:62px;border-color:rgba(255,255,255,.55);background:rgba(24,11,41,.55)}
+.poster .play:hover{background:rgba(124,36,220,.9)}
+.poster .badge{z-index:2;top:18px;left:18px;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#f0dcff;border-radius:5px}
+#acesso{padding:72px 0 84px}
+.how{grid-template-columns:repeat(3,1fr);gap:14px}
+.step{min-height:174px;padding:24px 22px;border-radius:11px;background:linear-gradient(145deg,#171124,#100c1b);border-color:rgba(214,186,243,.12)}
+.step .idx{font-family:"Sora",sans-serif;font-size:11px;letter-spacing:.14em;top:21px;right:20px;color:#b867ff;-webkit-text-stroke:0;opacity:.8}
+.benefit-icon{margin-bottom:22px;color:#b95fff;font-size:22px;line-height:1}
+.step h3{font-size:13px;margin:0 0 7px}
+.step p{font-size:11px;line-height:1.65;color:#a99bb7}
+.band{max-width:var(--maxw);margin-inline:auto;padding:52px 30px;border-radius:16px;background:linear-gradient(110deg,#21112f,#110b1d 60%,#26113a);border-color:rgba(203,158,255,.2)}
+.band .bglow{background:radial-gradient(circle,rgba(137,46,219,.27),transparent 65%);filter:blur(26px)}
+.band h2{font-size:clamp(34px,5vw,54px)}
+.band p{font-size:12px;margin-bottom:22px}
+.band .btn{font-size:12px;padding:13px 21px}
+footer{padding:36px 0 28px;margin-top:68px;border-top-color:rgba(218,192,247,.13);background:rgba(12,8,19,.46)}
+.foot{align-items:flex-start}
+.foot .brand{font-size:14px}
+.foot .cols{gap:25px;font-size:10px;color:#a99bb7}
+.legal{font-size:10px;color:#766b81;margin-top:22px}
+.rv{transform:translateY(15px);transition:opacity .65s ease,transform .65s ease}
+:focus-visible{outline-color:#c47cff}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.search-control:focus-within{border-color:rgba(195,131,255,.72);box-shadow:0 0 0 3px rgba(139,45,255,.14)}
+.favorite-nav-icon{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:middle}
+#favoritesControl[aria-pressed="true"]{color:#ead5ff}
+.nav-links #favoritesControl{display:inline-flex;align-items:center;gap:7px;padding:0;border:0;background:transparent;color:#c3b9d1;font:500 12px "Sora",sans-serif;white-space:nowrap;cursor:pointer}
+.nav-links #favoritesControl:hover{color:#fff}
+.nav-links #favoritesControl.nav-current{padding:8px 13px;border-radius:8px;background:rgba(120,41,229,.28);color:#fff}
+.how{grid-template-columns:repeat(4,minmax(0,1fr))}
+.benefit-icon{width:25px;height:25px}
+.benefit-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.clock{display:none}
+#clock:not([hidden]){display:flex}
+.ep .thumb{isolation:isolate}
+.ep .episode-cover-link{position:absolute;inset:0;z-index:1;display:block;overflow:hidden;border-radius:inherit}
+.ep .episode-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease,filter .3s ease}
+.ep.is-locked .episode-art{filter:brightness(.42) saturate(.72)}
+.ep.is-available .thumb{border-color:rgba(189,108,255,.84);box-shadow:0 0 0 1px rgba(189,108,255,.23),0 10px 30px -20px rgba(153,70,255,.9)}
+.ep:hover .episode-art{transform:scale(1.045)}
+.ep .num,.ep .lock,.ep .availability{z-index:2}
+.ep .availability{position:absolute;top:10px;left:10px;padding:4px 8px;border:1px solid rgba(225,199,255,.32);border-radius:5px;background:rgba(75,25,128,.83);color:#f3e8ff;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.ep .num{top:10px;left:10px}
+.ep.is-available .num{top:auto;bottom:10px;left:10px}
+.ep .lock{display:inline-flex;align-items:center;gap:5px;font-size:9px;padding:5px 7px;background:rgba(16,9,25,.88);border:1px solid rgba(228,206,250,.24);color:#f3e8ff}
+.ep .lock::after{content:none}
+.ep .lock svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ep .favorite-toggle{position:absolute;z-index:4;top:8px;right:8px;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(238,220,255,.22);border-radius:50%;background:rgba(12,7,20,.72);color:#fff;cursor:pointer;backdrop-filter:blur(7px);transition:transform .18s ease,background .18s ease,color .18s ease}
+.ep .favorite-toggle:hover{transform:scale(1.08);background:rgba(125,37,215,.88)}
+.ep .favorite-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ep .favorite-toggle[aria-pressed="true"]{background:#8324de;color:#fff;border-color:#b76aff}
+.ep .favorite-toggle[aria-pressed="true"] svg{fill:currentColor}
+.ep .over{z-index:3;pointer-events:none}
+.ep .episode-info{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ep h3{margin:10px 0 2px}
+.ep .dur{line-height:1.5}
+.ep .episode-action{display:inline-flex;align-items:center;gap:5px;margin-top:6px;color:#c98cff;font-size:10px;font-weight:700;transition:color .18s ease}
+.ep .episode-action:hover{color:#f0dcff}
+.ep .episode-action svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ep:focus-within .over{opacity:1}
+.catalog-empty{margin-top:8px;padding:17px;border:1px dashed rgba(215,186,247,.22);border-radius:10px;color:#c3b5d0;font-size:12px;text-align:center}
+.catalog-empty[hidden]{display:none}
+section[id],header[id]{scroll-margin-top:calc(var(--nav-height) + 14px)}
+#lancamento{scroll-margin-top:calc(var(--nav-height) + 14px)}
+@media(max-width:900px){
+  :root{--nav-height:68px}
+  .nav{height:68px}
+  .nav-links{left:14px;right:14px;top:calc(100% + 6px);gap:3px;padding:12px;background:rgba(15,10,24,.98);border-color:rgba(215,186,247,.18)}
+  .nav-links a{padding:10px 11px}
+  .nav-links #favoritesControl{padding:10px 11px;justify-content:flex-start}
+  .nav-links #favoritesControl.nav-current{padding:10px 11px}
+  .nav-links .tgbtn{display:flex;width:100%;height:auto;justify-content:center;padding:10px 12px;border-radius:8px;font-size:12px}
+  .nav-links .tgbtn .tg{width:20px;height:20px;padding:3px;background:#229ed9}
+  .nav-links .search-control{width:100%;margin:4px 0}
+  .hero{min-height:640px}
+  .hero-play{left:76%}
+  .rail{grid-auto-columns:minmax(235px,42vw)}
+  .how{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step{min-height:0}
+}
+@media(max-width:640px){
+  :root{--nav-height:64px}
+  .nav{height:var(--nav-height);padding:0 17px}
+  .brand{font-size:14px}
+  .menu-toggle{font-size:11px;min-height:38px;min-width:44px}
+  .hero{min-height:auto;padding:calc(var(--nav-height) + clamp(240px,67vw,300px) + 22px) 0 38px}
+  .hero-bg .hero-image{inset:var(--nav-height) 0 auto;height:clamp(260px,76vw,320px);background-size:auto 100%;background-position:center top}
+  .hero-bg .hero-image::after{background:linear-gradient(180deg,rgba(8,6,16,.03) 0%,rgba(8,6,16,.08) 37%,rgba(8,6,16,.55) 78%,#080610 100%)}
+  .hero-bg .hero-background-video{top:var(--nav-height);height:clamp(260px,76vw,320px)}
+  .hero-bg .hero-video-shade{inset:var(--nav-height) 0 auto;height:clamp(260px,76vw,320px);background:linear-gradient(180deg,rgba(8,6,16,.08),rgba(8,6,16,.72))}
+  .hero-bg .vignette{background:linear-gradient(180deg,transparent 0%,rgba(8,6,16,.08) 42%,#080610 100%)}
+  .hero-grid{padding:0 20px}
+  .hero-copy{padding-top:0}
+  .kicker{font-size:9px;margin-bottom:14px}
+  .hero-logo{width:min(100%,280px)}
+  .logline{font-size:12px;line-height:1.65;margin-bottom:18px}
+  .hero-cta{gap:8px}
+  .hero-cta .btn{width:auto;justify-content:center;font-size:10px;padding:10px 12px}
+  .hero-play{top:var(--nav-height);left:0;right:auto;width:100%;height:clamp(260px,76vw,320px);border:0;border-radius:0;background:transparent;transform:none}
+  .hero:hover .hero-play{opacity:1;pointer-events:auto;visibility:visible;transform:none}
+  .hero-play::before{content:"";grid-area:1/1;width:66px;height:66px;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:rgba(18,8,31,.48)}
+  .hero-play svg{grid-area:1/1;z-index:1;width:28px;height:28px}
+  .hero-play:hover{background:transparent;transform:none}
+  .hero-play:hover::before{background:rgba(122,26,225,.86)}
+  .block{padding:52px 0}
+  #episodios{padding-top:12px}
+  .wrap{padding-inline:18px}
+  .count-strip{padding:17px 15px;gap:14px;margin-bottom:28px;border-radius:11px}
+  .launch-copy strong{font-size:15px}
+  .launch-status{padding:8px 10px;font-size:9px}
+  .count-strip .launch-action{width:100%;justify-content:center}
+  .head{align-items:flex-start;margin-bottom:20px}
+  .head h2{font-size:30px}
+  .head p{font-size:11px;max-width:26ch}
+  .rail{grid-auto-columns:minmax(73vw,1fr);gap:13px}
+  #previa{padding-top:45px}
+  .poster.season-trailer{aspect-ratio:16/10}
+  .poster .badge{top:12px;left:12px}
+  #acesso{padding:50px 0 55px}
+  .how{gap:10px}
+  .step{padding:20px 18px}
+  .benefit-icon{margin-bottom:14px}
+  .band{margin:0 14px;padding:40px 18px;border-radius:13px}
+  .band h2{font-size:39px}
+  .band .btn{width:auto}
+  .foot{align-items:flex-start;flex-direction:column;gap:18px}
+  .foot .cols{gap:10px 18px;flex-wrap:wrap}
+  footer{padding:30px 0 24px;margin-top:52px}
+  .legal{font-size:9px}
+}
+@media(max-width:420px){
+  .how{grid-template-columns:1fr}
+}
+@media(max-width:360px){
+  .hero-cta .btn{font-size:9px;padding:9px 9px}
+  .launch-status{font-size:8px}
+  .rail{grid-auto-columns:82vw}
+}
 </style>
 </head>
 <body>
 
 <!-- ============ NAV ============ -->
-<nav class="nav">
-  <div class="brand"><span class="dot"></span>Hunter+</div>
+<nav class="nav" aria-label="Navegação principal">
+  <a class="brand" href="#inicio" aria-label="Hunter+ — início"><span class="dot"></span>HUNTER<span class="brand-plus">+</span></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
   <div class="nav-links" id="navLinks">
+    <a href="#inicio" class="nav-current">Início</a>
     <a href="#episodios">Episódios</a>
-    <a href="#previa">Prévia</a>
-    <a href="#acesso">Acesso antecipado</a>
+    <a href="#lancamento">Lançamentos</a>
+    <button type="button" id="favoritesControl" data-action="favorites" aria-label="Filtrar episódios favoritos" aria-pressed="false">
+      <svg class="favorite-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.8a5.1 5.1 0 0 0-7.2 0L12 6.4l-1.6-1.6a5.1 5.1 0 1 0-7.2 7.2l1.6 1.6L12 20.8l7.2-7.2 1.6-1.6a5.1 5.1 0 0 0 0-7.2Z"/></svg>
+      <span>Favoritos</span>
+    </button>
+    <label class="search-control" aria-label="Buscar anime">
+      <input id="catalogSearch" type="search" placeholder="Buscar anime..." autocomplete="off" aria-label="Buscar anime">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+    </label>
     <a class="btn btn-primary tgbtn" href="#"><svg class="tg" viewBox="0 0 24 24" fill="#1b0a00"><path d="M21.9 4.3 2.6 11.7c-1.1.4-1.1 1.6-.2 1.9l4.9 1.5 1.9 5.9c.3.8 1 .9 1.6.3l2.7-2.6 4.9 3.6c.9.5 1.6.2 1.8-.9l3.3-15.5c.3-1.3-.5-1.9-1.6-1.6Z"/></svg>Entrar no Telegram</a>
   </div>
 </nav>
+<p class="sr-only" id="interactionStatus" role="status" aria-live="polite"></p>
 
 <!-- ============ HERO ============ -->
-<header class="hero">
+<header class="hero" id="inicio">
   <div class="hero-bg">
     <div class="hero-image"></div>
     <video class="hero-background-video" id="heroPreviewVideo" playsinline preload="none" poster="assets/onira-video-preview-wide.jpg" aria-hidden="true">
@@ -342,16 +571,12 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
   </div>
   <div class="hero-grid">
     <div class="hero-copy">
-      <span class="kicker rv"><span class="pulse"></span>Episódio novo toda sexta, antes de todo mundo</span>
+      <span class="kicker rv"><span class="pulse"></span>ANIME EM DESTAQUE</span>
       <h1 class="hero-logo-wrap rv"><img class="hero-logo" src="assets/hunter-x-hunter-logo.png" alt="Hunter × Hunter"></h1>
-      <p class="logline rv">Cansado de esperar pelos próximos episódios do seu anime favorito? 👀 Chegou a oportunidade de acompanhar conteúdos exclusivos e descobrir o que vem por aí antes da estreia oficial! 🔥 Um espaço especial para quem é fã de verdade. Entre agora e não perca nenhuma novidade!</p>
+      <p class="logline rv">A jornada de Gon Freecss em busca de seu pai. Uma aventura sobre amizade, coragem e o preço de se tornar um Hunter começa agora.</p>
       <div class="hero-cta rv">
-        <a class="btn btn-primary tgbtn" href="#"><svg class="tg" viewBox="0 0 24 24" fill="#1b0a00"><path d="M21.9 4.3 2.6 11.7c-1.1.4-1.1 1.6-.2 1.9l4.9 1.5 1.9 5.9c.3.8 1 .9 1.6.3l2.7-2.6 4.9 3.6c.9.5 1.6.2 1.8-.9l3.3-15.5c.3-1.3-.5-1.9-1.6-1.6Z"/></svg>Desbloquear o episódio novo</a>
-      </div>
-      <div class="meta-row rv">
-        <div class="meta"><span class="n">4.9<span class="star">★</span></span><span class="k">nota dos fãs</span></div>
-        <div class="meta"><span class="n">+128 mil</span><span class="k">na comunidade</span></div>
-        <div class="meta"><span class="n">12</span><span class="k">episódios lançados</span></div>
+        <a class="btn btn-primary tgbtn" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>Assistir Episódio 01</a>
+        <a class="btn btn-ghost" href="#previa"><span class="info-mark">i</span>Mais detalhes</a>
       </div>
       <a class="btn btn-primary tgbtn preview-end-cta" href="#" aria-live="polite">Aproveite tudo no nosso grupo do Telegram</a>
       <p class="preview-error-message" id="previewError" aria-live="polite">Não foi possível carregar a prévia. Tente novamente.</p>
@@ -365,9 +590,11 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 <!-- ============ EPISODES ============ -->
 <section class="block" id="episodios">
   <div class="wrap">
-    <div class="count-strip rv">
-      <div class="lbl">Próximo episódio chega em<b>Episódio 13 — "Desistência"</b></div>
-      <div class="clock" id="clock">
+    <div class="count-strip rv" id="lancamento" data-release-date="">
+      <div class="launch-copy"><span class="launch-label">PRÓXIMO LANÇAMENTO</span><strong>EPISÓDIO 02</strong><span>Em breve, continue acompanhando essa aventura!</span></div>
+      <div class="launch-status" id="launchDateStatus"><span class="status-dot" aria-hidden="true"></span>Data ainda não anunciada</div>
+      <a class="btn btn-primary tgbtn launch-action" href="#" aria-label="Receber avisos de lançamento pelo Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg>Receber aviso no Telegram</a>
+      <div class="clock" id="clock" hidden aria-label="Contagem regressiva para o lançamento">
         <div class="u"><span id="d">00</span><small>DIAS</small></div>
         <div class="u"><span id="h">00</span><small>HORAS</small></div>
         <div class="u"><span id="m">00</span><small>MIN</small></div>
@@ -377,7 +604,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 
     <div class="head rv">
       <h2>Episódios</h2>
-      <p>Os episódios listados estão bloqueados. Acesse o Telegram para desbloquear e assistir.</p>
+      <p>Reviva a jornada e acompanhe os próximos capítulos.</p>
     </div>
     <div class="rail" id="rail"></div>
   </div>
@@ -386,9 +613,9 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 <!-- ============ PREVIEW ============ -->
 <section class="block" id="previa">
   <div class="wrap">
-    <div class="head rv"><h2>Prévia da temporada</h2><p>Assista a um trecho de “Hunter x Hunter” em qualquer tela.</p></div>
-    <div class="poster rv season-trailer has-video-frame" onclick="startHeroPreviewFromSection()">
-      <div class="art"></div><div class="scan"></div>
+    <div class="head rv"><div><span class="eyebrow">UM PRIMEIRO OLHAR</span><h2>Prévia da temporada</h2></div><p>Entre no universo de Hunter × Hunter. Um trecho especial para assistir em qualquer tela.</p></div>
+    <div class="poster rv season-trailer has-video-frame" role="button" tabindex="0" aria-label="Reproduzir prévia da temporada" onclick="startHeroPreviewFromSection()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();startHeroPreviewFromSection()}">
+      <div class="art" aria-hidden="true"></div>
       <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
       <div class="badge">Trailer oficial</div>
     </div>
@@ -398,11 +625,12 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 <!-- ============ HOW / EARLY ACCESS ============ -->
 <section class="block" id="acesso">
   <div class="wrap">
-    <div class="head rv"><h2>Como assistir antes</h2><p>Três passos. Menos de um minuto pra entrar.</p></div>
+    <div class="head rv"><div><span class="eyebrow">SUA PRÓXIMA AVENTURA</span><h2>Por que Hunter+?</h2></div><p>Um lugar feito para acompanhar cada descoberta, batalha e amizade.</p></div>
     <div class="how">
-      <div class="step rv"><div class="idx">1</div><h3>Entre no Telegram</h3><p>Toque em qualquer botão laranja e você cai direto no nosso canal. Sem cadastro, sem enrolação.</p></div>
-      <div class="step rv"><div class="idx">2</div><h3>Escolha o episódio</h3><p>O bot mostra os episódios disponíveis em primeira mão e quanto falta pro próximo.</p></div>
-      <div class="step rv"><div class="idx">3</div><h3>Assista na hora</h3><p>Desbloqueou, assistiu. Qualidade alta, no celular ou no PC, semanas antes do oficial.</p></div>
+      <div class="step rv"><div class="idx">01</div><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12.5 9 18l12-13"/></svg></div><h3>Streaming de alta qualidade</h3><p>Assista em alta definição, com uma experiência fluida em qualquer tela.</p></div>
+      <div class="step rv"><div class="idx">02</div><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 14.6 9.4 21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3Z"/></svg></div><h3>Conteúdo exclusivo</h3><p>Novidades e conteúdos selecionados para quem acompanha cada arco.</p></div>
+      <div class="step rv"><div class="idx">03</div><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17 17 4l3 3L7 20H4v-3Z"/><path d="m13 8 3 3M5 4v5M2.5 6.5h5M18 15v6M15 18h6"/></svg></div><h3>Atualizações constantes</h3><p>Novidades e lançamentos assim que forem anunciados.</p></div>
+      <div class="step rv"><div class="idx">04</div><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"/></svg></div><h3>Comunidade apaixonada</h3><p>Compartilhe teorias e descobertas com outros Hunters.</p></div>
     </div>
   </div>
 </section>
@@ -410,6 +638,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 <!-- ============ CTA BAND ============ -->
 <div class="band rv">
   <div class="bglow"></div>
+  <span class="eyebrow">UM UNIVERSO PARA DESCOBRIR</span>
   <h2>Quer saber mais<br>sobre animes?</h2>
   <p>Quer assistir a mais episódios completos? Entre no nosso Telegram e confira as novidades.</p>
   <a class="btn btn-primary tgbtn" href="#"><svg class="tg" viewBox="0 0 24 24" fill="#1b0a00"><path d="M21.9 4.3 2.6 11.7c-1.1.4-1.1 1.6-.2 1.9l4.9 1.5 1.9 5.9c.3.8 1 .9 1.6.3l2.7-2.6 4.9 3.6c.9.5 1.6.2 1.8-.9l3.3-15.5c.3-1.3-.5-1.9-1.6-1.6Z"/></svg>Acessar o Telegram agora</a>
@@ -419,15 +648,17 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div class="brand"><span class="dot"></span>Hunter+</div>
+      <a class="brand" href="#inicio"><span class="dot"></span>HUNTER<span class="brand-plus">+</span></a>
       <div class="cols">
+        <a href="#inicio">Início</a>
         <a href="#episodios">Episódios</a>
+        <a href="#lancamento">Lançamentos</a>
         <a href="#previa">Prévia</a>
-        <a href="#acesso">Acesso antecipado</a>
+        <a href="#acesso">Por que Hunter+</a>
         <a class="tgbtn" href="#">Telegram</a>
       </div>
     </div>
-    <p class="legal">Hunter+ é uma plataforma de animes originais. “Caçadores do Véu” é uma obra original da Hunter+. Todos os personagens e episódios são ficção. © 2026 Hunter+.</p>
+    <p class="legal">Hunter+ é uma experiência para fãs de anime. Hunter × Hunter e seus personagens pertencem aos respectivos criadores e detentores de direitos. © 2026 Hunter+.</p>
   </div>
 </footer>
 
@@ -443,72 +674,233 @@ navLinks.querySelectorAll('a').forEach(function(link){
   link.addEventListener('click',function(){
     navLinks.classList.remove('open');
     navToggle.setAttribute('aria-expanded','false');
+    if(!link.classList.contains('tgbtn')){
+      favoritesOnly=false;
+      favoritesControl.setAttribute('aria-pressed','false');
+      favoritesControl.classList.remove('nav-current','is-active');
+      navLinks.querySelectorAll('.nav-current').forEach(function(activeLink){activeLink.classList.remove('nav-current');});
+      link.classList.add('nav-current');
+      renderEpisodes();
+    }
   });
 });
 
-/* ======= TROQUE AQUI PELO SEU BOT DO TELEGRAM ======= */
-var TELEGRAM_URL = "https://t.me/seu_bot_aqui";
-
-/* aplica o link em todos os botões do Telegram */
-document.querySelectorAll('.tgbtn').forEach(function(a){ a.href = TELEGRAM_URL; a.target="_blank"; a.rel="noopener"; });
-
-/* ======= episódios (troque títulos/arte à vontade) ======= */
-var eps = [
-  {n:10, t:"Véspera",           d:"Acesso antecipado", locked:true},
-  {n:11, t:"Partida",           d:"Acesso antecipado", locked:true},
-  {n:12, t:"Parasita",          d:"Acesso antecipado", locked:true},
-  {n:13, t:"Desistência",       d:"Acesso antecipado", locked:true},
-  {n:14, t:"Determinação",      d:"Acesso antecipado", locked:true},
-  {n:15, t:"Fera de Nen",       d:"Acesso antecipado", locked:true},
-  {n:16, t:"Especulação",       d:"Acesso antecipado", locked:true},
-  {n:17, t:"Escolha",           d:"Acesso antecipado", locked:true},
-  {n:18, t:"Cada um por si",    d:"Acesso antecipado", locked:true}
-];
-var grads = [
-  "radial-gradient(circle at 25% 25%,rgba(255,176,32,.6),transparent 50%),linear-gradient(150deg,#311433,#0b0a1a)",
-  "radial-gradient(circle at 70% 30%,rgba(255,61,110,.55),transparent 50%),linear-gradient(150deg,#2a0f22,#0b0a1a)",
-  "radial-gradient(circle at 40% 70%,rgba(54,226,255,.45),transparent 50%),linear-gradient(150deg,#122033,#0b0a1a)",
-  "radial-gradient(circle at 65% 65%,rgba(84,40,255,.6),transparent 50%),linear-gradient(150deg,#1c1340,#0b0a1a)",
-  "radial-gradient(circle at 30% 60%,rgba(255,106,26,.55),transparent 50%),linear-gradient(150deg,#2e1530,#0b0a1a)",
-  "radial-gradient(circle at 75% 40%,rgba(255,176,32,.5),transparent 50%),linear-gradient(150deg,#241a3a,#0b0a1a)"
-];
-var rail = document.getElementById('rail');
-eps.forEach(function(e,i){
-  var el = document.createElement('div');
-  el.className='ep';
-  el.onclick = function(){ window.open(TELEGRAM_URL,'_blank','noopener'); };
-  el.innerHTML =
-    '<div class="thumb"><div class="g" style="background:'+grads[i%grads.length]+'"></div>'+
-    '<div class="scan" style="position:absolute;inset:0;background:repeating-linear-gradient(transparent,transparent 3px,rgba(0,0,0,.15) 4px)"></div>'+
-    '<span class="num">EP '+e.n+'</span>'+
-     (e.locked?'<span class="lock" aria-label="Episódio bloqueado">🔒 Bloqueado</span>':'')+
-    '<div class="over"><span class="pbtn">'+(e.locked?'Desbloquear':'Assistir')+'</span></div></div>'+
-    '<h3>'+e.t+'</h3><div class="dur">'+e.d+'</div>';
-  rail.appendChild(el);
+/* Destino confirmado pelo usuário: canal/bot oficial do Telegram. */
+var TELEGRAM_URL = "https://t.me/animeforgecreator_bot";
+document.querySelectorAll('.tgbtn').forEach(function(link){
+  link.href=TELEGRAM_URL;
+  link.target="_blank";
+  link.rel="noopener noreferrer";
 });
 
-/* ======= contagem regressiva (próxima sexta 20h) ======= */
-function nextFriday(){
-  var now=new Date(), d=new Date(now);
-  var day=d.getDay(); // 0 dom ... 5 sex
-  var add=(5-day+7)%7;
-  d.setDate(d.getDate()+add); d.setHours(20,0,0,0);
-  if(d<=now) d.setDate(d.getDate()+7);
-  return d;
+/* Catálogo apresentado conforme o briefing aprovado. */
+var eps = [
+  {id:"ep-01",n:"01",t:"O Início da Jornada",d:"Disponível",locked:false,image:"assets/onira-hero-background.webp",alt:"Gon Freecss ao lado dos seus amigos",position:"48% 42%"},
+  {id:"ep-02",n:"02",t:"Em breve...",d:"Acesso antecipado",locked:true,image:"assets/onira-hero-background.webp",alt:"Personagens de Hunter × Hunter",position:"69% 42%"},
+  {id:"ep-03",n:"03",t:"Em breve...",d:"Acesso antecipado",locked:true,image:"assets/onira-hero-background.webp",alt:"Personagens de Hunter × Hunter",position:"82% 43%"},
+  {id:"ep-04",n:"04",t:"Em breve...",d:"Acesso antecipado",locked:true,image:"assets/onira-video-preview-portrait.jpg",alt:"Hisoka, personagem de Hunter × Hunter",position:"center 34%"}
+];
+var rail=document.getElementById('rail');
+var catalogSearch=document.getElementById('catalogSearch');
+var favoritesControl=document.getElementById('favoritesControl');
+var interactionStatus=document.getElementById('interactionStatus');
+var favoritesOnly=false;
+var favoritesKey="hunterplus.favoriteEpisodes.v1";
+var favoriteIds=[];
+
+try{
+  var storedFavorites=JSON.parse(localStorage.getItem(favoritesKey)||"[]");
+  if(Array.isArray(storedFavorites))favoriteIds=storedFavorites.filter(function(id){
+    return eps.some(function(episode){return episode.id===id;});
+  });
+}catch(error){
+  favoriteIds=[];
 }
-var target=nextFriday();
-function tick(){
-  var diff=Math.max(0,target-new Date());
-  var s=Math.floor(diff/1000);
-  var dd=Math.floor(s/86400), hh=Math.floor(s%86400/3600), mm=Math.floor(s%3600/60), ss=s%60;
-  var p=function(n){return String(n).padStart(2,'0')};
-  document.getElementById('d').textContent=p(dd);
-  document.getElementById('h').textContent=p(hh);
-  document.getElementById('m').textContent=p(mm);
-  document.getElementById('s').textContent=p(ss);
-  if(diff===0) target=nextFriday();
+
+var catalogEmpty=document.createElement('p');
+catalogEmpty.id="catalogEmpty";
+catalogEmpty.className="catalog-empty";
+catalogEmpty.setAttribute("role","status");
+catalogEmpty.hidden=true;
+rail.insertAdjacentElement("afterend",catalogEmpty);
+
+function normalizeSearch(value){
+  return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR").trim();
 }
-tick(); setInterval(tick,1000);
+
+function saveFavorites(){
+  try{
+    localStorage.setItem(favoritesKey,JSON.stringify(favoriteIds));
+    return true;
+  }catch(error){
+    interactionStatus.textContent="O favorito ficou salvo apenas enquanto esta página estiver aberta.";
+    return false;
+  }
+}
+
+function renderEpisodes(){
+  var query=normalizeSearch(catalogSearch.value);
+  var visibleEpisodes=eps.filter(function(episode){
+    var searchable=normalizeSearch("Hunter x Hunter Hunter × Hunter anime episódio EP "+episode.n+" "+episode.t+" "+episode.d);
+    var matchesQuery=!query||searchable.indexOf(query)!==-1;
+    var matchesFavorites=!favoritesOnly||favoriteIds.indexOf(episode.id)!==-1;
+    return matchesQuery&&matchesFavorites;
+  });
+
+  rail.replaceChildren();
+  visibleEpisodes.forEach(function(episode){
+    var card=document.createElement("article");
+    card.className="ep "+(episode.locked?"is-locked":"is-available");
+    card.dataset.episodeId=episode.id;
+
+    var thumb=document.createElement("div");
+    thumb.className="thumb";
+    var coverLink=document.createElement("a");
+    coverLink.className="episode-cover-link";
+    coverLink.href=TELEGRAM_URL;
+    coverLink.target="_blank";
+    coverLink.rel="noopener noreferrer";
+    coverLink.setAttribute("aria-label",(episode.locked?"Desbloquear":"Assistir")+" episódio "+episode.n+" no Telegram");
+
+    var image=document.createElement("img");
+    image.className="episode-art";
+    image.src=episode.image;
+    image.alt=episode.alt;
+    image.loading="lazy";
+    image.decoding="async";
+    image.style.objectPosition=episode.position;
+    coverLink.appendChild(image);
+
+    var number=document.createElement("span");
+    number.className="num";
+    number.textContent="EP. "+episode.n;
+    coverLink.appendChild(number);
+
+    if(episode.locked){
+      var lock=document.createElement("span");
+      lock.className="lock";
+      lock.setAttribute("aria-label","Episódio bloqueado");
+      lock.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path></svg><span>Bloqueado</span>';
+      coverLink.appendChild(lock);
+    }else{
+      var availability=document.createElement("span");
+      availability.className="availability";
+      availability.textContent="Disponível";
+      coverLink.appendChild(availability);
+    }
+
+    var overlay=document.createElement("span");
+    overlay.className="over";
+    var playLabel=document.createElement("span");
+    playLabel.className="pbtn";
+    playLabel.textContent=episode.locked?"Acessar no Telegram":"Assistir no Telegram";
+    overlay.appendChild(playLabel);
+    coverLink.appendChild(overlay);
+
+    var favoriteButton=document.createElement("button");
+    favoriteButton.type="button";
+    favoriteButton.className="favorite-toggle";
+    favoriteButton.setAttribute("aria-pressed",String(favoriteIds.indexOf(episode.id)!==-1));
+    favoriteButton.setAttribute("aria-label",(favoriteIds.indexOf(episode.id)!==-1?"Remover":"Adicionar")+" EP. "+episode.n+" "+(favoriteIds.indexOf(episode.id)!==-1?"dos":"aos")+" favoritos");
+    favoriteButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.8a5.1 5.1 0 0 0-7.2 0L12 6.4l-1.6-1.6a5.1 5.1 0 1 0-7.2 7.2l1.6 1.6L12 20.8l7.2-7.2 1.6-1.6a5.1 5.1 0 0 0 0-7.2Z"></path></svg>';
+    favoriteButton.addEventListener("click",function(event){
+      event.preventDefault();
+      event.stopPropagation();
+      var existingIndex=favoriteIds.indexOf(episode.id);
+      if(existingIndex===-1){
+        favoriteIds.push(episode.id);
+        interactionStatus.textContent="EP. "+episode.n+" adicionado aos favoritos.";
+      }else{
+        favoriteIds.splice(existingIndex,1);
+        interactionStatus.textContent="EP. "+episode.n+" removido dos favoritos.";
+      }
+      saveFavorites();
+      if(favoritesOnly){
+        renderEpisodes();
+        favoritesControl.focus();
+      }else{
+        favoriteButton.setAttribute("aria-pressed",String(favoriteIds.indexOf(episode.id)!==-1));
+        favoriteButton.setAttribute("aria-label",(favoriteIds.indexOf(episode.id)!==-1?"Remover":"Adicionar")+" EP. "+episode.n+" "+(favoriteIds.indexOf(episode.id)!==-1?"dos":"aos")+" favoritos");
+      }
+    });
+
+    thumb.appendChild(coverLink);
+    thumb.appendChild(favoriteButton);
+
+    var title=document.createElement("h3");
+    title.textContent=episode.t;
+    var details=document.createElement("p");
+    details.className="dur";
+    details.textContent=episode.d;
+    var action=document.createElement("a");
+    action.className="episode-action";
+    action.href=TELEGRAM_URL;
+    action.target="_blank";
+    action.rel="noopener noreferrer";
+    action.setAttribute("aria-label",(episode.locked?"Acessar":"Assistir")+" episódio "+episode.n+" pelo Telegram");
+    action.innerHTML=(episode.locked?"Desbloquear no Telegram":"Assistir no Telegram")+' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
+
+    card.appendChild(thumb);
+    card.appendChild(title);
+    card.appendChild(details);
+    card.appendChild(action);
+    rail.appendChild(card);
+  });
+
+  catalogEmpty.hidden=visibleEpisodes.length>0;
+  if(!visibleEpisodes.length){
+    catalogEmpty.textContent=favoritesOnly&&favoriteIds.length===0
+      ?"Você ainda não salvou episódios nos favoritos."
+      :favoritesOnly
+        ?"Nenhum favorito corresponde à busca."
+        :"Nenhum episódio corresponde à busca.";
+  }
+}
+
+catalogSearch.addEventListener("input",renderEpisodes);
+favoritesControl.addEventListener("click",function(event){
+  favoritesOnly=!favoritesOnly;
+  navLinks.classList.remove("open");
+  navToggle.setAttribute("aria-expanded","false");
+  favoritesControl.setAttribute("aria-pressed",String(favoritesOnly));
+  navLinks.querySelectorAll(".nav-current").forEach(function(activeLink){activeLink.classList.remove("nav-current");});
+  favoritesControl.classList.toggle("nav-current",favoritesOnly);
+  favoritesControl.classList.toggle("is-active",favoritesOnly);
+  if(!favoritesOnly)document.querySelector('.nav-links a[href="#inicio"]').classList.add("nav-current");
+  interactionStatus.textContent=favoritesOnly?"Exibindo episódios favoritos.":"Exibindo todos os episódios.";
+  renderEpisodes();
+  document.getElementById("episodios").scrollIntoView({behavior:"smooth",block:"start"});
+});
+renderEpisodes();
+
+/* Cronômetro só aparece quando uma data real for configurada no atributo data-release-date. */
+var launchStrip=document.getElementById("lancamento");
+var launchDateStatus=document.getElementById("launchDateStatus");
+var launchClock=document.getElementById("clock");
+var configuredReleaseDate=Date.parse(launchStrip.dataset.releaseDate||"");
+if(Number.isFinite(configuredReleaseDate)&&configuredReleaseDate>Date.now()){
+  launchDateStatus.hidden=true;
+  launchClock.hidden=false;
+  function updateLaunchClock(){
+    var remaining=Math.max(0,configuredReleaseDate-Date.now());
+    var seconds=Math.floor(remaining/1000);
+    var values=[
+      [document.getElementById("d"),Math.floor(seconds/86400)],
+      [document.getElementById("h"),Math.floor(seconds%86400/3600)],
+      [document.getElementById("m"),Math.floor(seconds%3600/60)],
+      [document.getElementById("s"),seconds%60]
+    ];
+    values.forEach(function(entry){entry[0].textContent=String(entry[1]).padStart(2,"0");});
+    if(remaining===0){
+      clearInterval(launchClockTimer);
+      launchClock.hidden=true;
+      launchDateStatus.hidden=false;
+      launchDateStatus.lastChild.textContent="Nova data a anunciar";
+    }
+  }
+  updateLaunchClock();
+  var launchClockTimer=setInterval(updateLaunchClock,1000);
+}
 
 /* ======= prévia no fundo, limitada a 35 segundos ======= */
 var heroSection=document.querySelector('.hero');
