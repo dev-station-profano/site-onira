@@ -6,7 +6,7 @@
 <title>Hunter+ — Hunter × Hunter</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/hunter-x-hunter-logo.png" type="image/png">
 <style>
 /* ============ Hunter+ — tokens ============ */
@@ -534,6 +534,242 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-height) + 14px)}
   .launch-status{font-size:8px}
   .rail{grid-auto-columns:82vw}
 }
+/* ============ Hunter+ · reprodução da referência ============ */
+:root{
+  --ink:#050409;--ink-2:#0b0712;--panel:#100b1b;--veil:#241334;
+  --line:rgba(207,165,255,.16);--amber:#8d22f6;--amber-hot:#be54ff;
+  --cyan:#e7d9f6;--white:#fbf8ff;--fog:#c5b8d0;--fog-dim:#91849c;
+  --maxw:1320px;--nav-height:68px;
+}
+body{background:#050409;color:#fbf8ff;font-family:"Sora",sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 74% 0%,rgba(91,25,164,.18),transparent 38%),radial-gradient(ellipse at 2% 54%,rgba(71,20,124,.12),transparent 35%)}
+.nav{height:var(--nav-height);padding:0 clamp(18px,3.4vw,52px);background:rgba(5,4,9,.94);border-bottom:1px solid rgba(205,165,255,.14);backdrop-filter:blur(16px)}
+.brand{gap:8px;font-size:16px;letter-spacing:.03em;font-weight:800}
+.brand .dot{width:24px;height:27px;border-radius:2px;background:linear-gradient(145deg,#c432ff,#7113e7);box-shadow:0 5px 22px rgba(135,27,232,.38);position:relative}
+.brand .dot:after{content:"H";position:absolute;inset:0;display:grid;place-items:center;color:white;font-size:18px;font-weight:900}
+.brand-plus{color:#bd6cff;margin-left:-7px}
+.nav-links{gap:clamp(10px,1.4vw,20px)}
+.nav-links a{font-size:11px;color:#c3b9d1;white-space:nowrap}
+.nav-links a.nav-current{color:#fff;background:#771be3;padding:8px 12px;border-radius:7px;box-shadow:0 5px 18px rgba(127,36,223,.24)}
+.nav-links #favoritesControl{font-size:11px}
+.search-control{height:34px;width:160px;border-color:rgba(222,202,255,.2);border-radius:999px;background:rgba(255,255,255,.035)}
+.search-control input{font-size:10px}
+.nav-links .tgbtn{display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;font-size:0;background:#811eef;color:#fff;box-shadow:none}
+.nav-links .tgbtn .tg{width:18px;height:18px;padding:0;background:transparent}
+.nav-links .tgbtn .tg{background:transparent}
+.nav-links .btn-primary.tgbtn{background:#811eef;color:#fff}
+.menu-toggle{border-radius:8px;background:rgba(255,255,255,.05)}
+.hero{min-height:clamp(510px,49vw,680px);padding:calc(var(--nav-height) + 32px) 0 36px;align-items:center}
+.hero-bg .hero-image{inset:var(--nav-height) 0 0;background:url("assets/hunterplus-hero.webp") center 43%/cover no-repeat}
+.hero-bg .hero-image::after{background:linear-gradient(90deg,rgba(5,4,9,.96) 0%,rgba(5,4,9,.83) 25%,rgba(5,4,9,.44) 48%,rgba(5,4,9,.03) 75%),linear-gradient(0deg,#050409 0%,transparent 22%,rgba(5,4,9,.1) 100%)}
+.hero-bg .hero-background-video{inset:var(--nav-height) 0 0;height:calc(100% - var(--nav-height));filter:brightness(.76) saturate(.95)}
+.hero-bg .hero-video-shade{inset:var(--nav-height) 0 0;background:linear-gradient(90deg,rgba(5,4,9,.89),rgba(5,4,9,.38) 55%,rgba(5,4,9,.05))}
+.hero-bg .glow-a{width:44vw;height:44vw;top:-18vw;right:8vw;background:radial-gradient(circle,rgba(137,37,222,.3),transparent 66%)}
+.hero-bg .glow-b{width:50vw;height:44vw;bottom:-28vw;left:-10vw;background:radial-gradient(circle,rgba(94,28,152,.22),transparent 68%)}
+.hero-bg .vignette{background:linear-gradient(0deg,#050409 0%,transparent 23%),radial-gradient(ellipse at 64% 45%,transparent 20%,rgba(5,4,9,.16) 100%)}
+.hero-grid{padding:0 clamp(28px,5.5vw,82px)}
+.hero-copy{max-width:395px;padding-top:0}
+.kicker{padding:6px 12px;margin-bottom:20px;background:rgba(100,25,184,.38);border:1px solid rgba(185,101,255,.34);color:#e8d1ff;font-size:10px;letter-spacing:.08em}
+.kicker .pulse{background:#cb7cff}
+.hero-logo-wrap{margin:0 0 15px;font-family:"Sora",sans-serif;font-size:clamp(44px,5.8vw,76px);font-weight:800;font-style:italic;line-height:.84;letter-spacing:-.055em;text-transform:uppercase;text-shadow:0 5px 30px rgba(0,0,0,.6)}
+.hero-logo-wrap>span{display:block}
+.hero-logo-wrap .title-x{display:inline;color:#f12660;font-size:.82em;letter-spacing:-.09em}
+.hero-logo{display:none}
+.logline{max-width:37ch;margin-bottom:23px;color:#e4ddea;font-size:13px;line-height:1.65;font-weight:400;text-shadow:0 2px 10px #080610}
+.hero-cta{gap:10px}
+.btn{font-size:11px;padding:11px 17px;border-radius:9px}
+.btn-primary{background:linear-gradient(105deg,#9525fb,#6c15d8);color:#fff;box-shadow:0 7px 23px rgba(121,27,225,.32)}
+.btn-primary:hover{transform:translateY(-2px);background:linear-gradient(105deg,#a448ff,#7218e4);box-shadow:0 9px 26px rgba(121,27,225,.36)}
+.hero-cta .btn-primary svg{width:15px;height:15px;fill:currentColor}
+.btn-ghost{border-color:rgba(227,214,243,.48);background:rgba(10,7,17,.43);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.hero-quote{position:absolute;z-index:2;right:5.3%;bottom:20%;max-width:210px;color:#fff;font:600 clamp(20px,2.4vw,31px)/.98 "Caveat",cursive;text-align:center;transform:rotate(-7deg);text-shadow:0 3px 18px #12031e}
+.hero-play{left:72%;top:48%;width:72px;height:72px;background:rgba(30,13,50,.38)}
+.hero-play:hover{background:rgba(122,26,225,.86)}
+.hero .preview-error-message{color:#f2d9ff}
+.hero-dots{position:absolute;z-index:3;bottom:20px;left:clamp(28px,5.5vw,82px);display:flex;gap:8px}
+.hero-dots i{display:block;width:7px;height:7px;border-radius:20px;background:rgba(217,191,246,.35)}
+.hero-dots i:first-child{width:22px;background:#ac47ff;box-shadow:0 0 13px rgba(172,71,255,.7)}
+.block{padding:28px 0 44px}
+#episodios{padding-top:24px}
+.wrap{max-width:var(--maxw);padding-inline:clamp(22px,3.5vw,52px)}
+.head{margin-bottom:18px}
+.head h2,.band h2{font-family:"Anton",sans-serif;letter-spacing:.015em}
+.head h2{font-size:clamp(28px,3vw,39px);line-height:1}
+.head p{font-size:12px;color:#a99bb7;max-width:38ch}
+.episodes-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.episodes-heading .head{margin:0}
+#episodios .head{display:block}
+#episodios .head p{margin-top:5px}
+.all-episodes{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid rgba(224,204,245,.35);border-radius:99px;font-size:10px;color:#fff;white-space:nowrap}
+.all-episodes:hover{border-color:#bd6cff;color:#e9ceff}
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row;gap:16px;overflow:visible;padding:2px 1px 8px}
+.ep .thumb{aspect-ratio:16/9;border-radius:10px;border-color:rgba(218,195,243,.14);background:#161020}
+.ep .episode-art{object-position:center 35%!important}
+.ep.is-locked .episode-art{filter:brightness(.4) saturate(.66)}
+.ep.is-locked .episode-cover-link{cursor:default}
+.ep.is-available .thumb{border-color:rgba(190,72,255,.93);box-shadow:0 0 0 1px rgba(189,108,255,.23),0 10px 30px -20px rgba(153,70,255,.9)}
+.ep:hover .thumb{transform:translateY(-3px);box-shadow:0 16px 32px -22px rgba(173,70,255,.65)}
+.ep .num{font-family:"Sora",sans-serif;font-size:10px;font-weight:700;letter-spacing:.08em;border:1px solid rgba(255,255,255,.2);border-radius:5px;background:rgba(9,6,15,.68);padding:4px 7px}
+.ep.is-available .availability{top:10px;left:10px;bottom:auto;border-radius:5px;background:#7424d0;font-size:9px;padding:4px 8px}
+.ep.is-available .num{top:auto;bottom:10px;left:10px}
+.ep .lock{top:auto;left:auto;right:10px;bottom:10px;background:rgba(18,8,29,.82);font-size:0;padding:6px 8px}
+.ep .lock:after{content:"";display:none}
+.ep .lock svg{width:14px;height:14px}
+.ep .favorite-toggle{width:30px;height:30px}
+.ep .over{background:rgba(12,7,20,.3)}
+.ep .over .pbtn{font-size:10px;padding:8px 12px;background:#f8f1ff;color:#27113a}
+.ep h3{margin:10px 0 2px;font-size:12px}
+.ep .dur{font-size:10px;color:#a99bb7}
+.ep .episode-action{font-size:9px}
+.ep.is-locked .episode-action{display:none;color:#9c8da9;pointer-events:none}
+.ep.is-locked .episode-action:after{content:"";display:none}
+.count-strip{position:relative;isolation:isolate;overflow:hidden;min-height:235px;margin:26px auto 32px;padding:25px 30px;border:1px solid rgba(197,137,255,.32);border-radius:15px;background:#120a1c;box-shadow:0 20px 60px -40px rgba(140,54,223,.8);display:flex;align-items:flex-end;justify-content:flex-start;gap:17px}
+.count-strip:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(9,5,15,.96) 0%,rgba(10,5,18,.84) 39%,rgba(10,5,18,.3) 75%,rgba(10,5,18,.1)),linear-gradient(0deg,rgba(5,3,8,.58),transparent 76%);pointer-events:none}
+.count-strip:after{content:"";position:absolute;z-index:0;inset:0 0 0 auto;width:70%;background:url("assets/hunterplus-launch-feather.webp") right 60%/auto 200% no-repeat;pointer-events:none}
+.count-strip>*{position:relative;z-index:2}
+.launch-copy{display:flex;flex-direction:column;gap:3px;min-width:280px;margin-right:6px}
+.launch-label{font-size:9px;letter-spacing:.13em;color:#e3c7ff;font-weight:700}
+.launch-copy strong{font-size:clamp(28px,4vw,44px);font-weight:800;font-style:italic;letter-spacing:-.04em;line-height:1.1}
+.launch-copy>span:last-child{font-size:11px;color:#d1c2dc}
+.launch-status{align-self:flex-end;display:flex;align-items:center;gap:10px;border:1px solid rgba(212,186,238,.24);border-radius:999px;padding:10px 12px;color:#ded2e9;font-size:10px;background:rgba(4,3,8,.45);white-space:nowrap}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#bc7aff;box-shadow:0 0 10px rgba(188,122,255,.8)}
+.launch-action{white-space:nowrap;align-self:flex-end}
+.launch-action svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
+.clock{display:none}
+#clock:not([hidden]){display:flex}
+.count-strip .clock{align-self:flex-end;gap:8px}
+.clock .u{min-width:57px;padding:9px 6px;border-radius:8px;background:rgba(10,3,19,.78);border:1px solid rgba(200,129,255,.38)}
+.clock .u span{font-family:"Anton";font-size:24px;color:#e1b7ff}
+.clock .u small{font-size:8px;color:#c7b2d7}
+#previa{display:none}
+#acesso{padding:18px 0 46px}
+.how{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.step{min-height:152px;padding:18px 16px 16px 18px;border-radius:11px;background:linear-gradient(140deg,rgba(26,15,38,.93),rgba(8,7,13,.94));border-color:rgba(214,186,243,.15);overflow:hidden}
+.step:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,5,14,.86),rgba(9,5,14,.48)),var(--benefit-image) center/cover;opacity:.58;z-index:0;transition:transform .35s ease,opacity .35s ease}
+.step:hover:before{transform:scale(1.04);opacity:.8}
+.step .idx{font-size:9px;letter-spacing:.1em;top:12px;right:12px;color:#b867ff;-webkit-text-stroke:0;opacity:.85;z-index:1}
+.step:nth-child(1){--benefit-image:url("assets/hunterplus-benefit1.webp")}
+.step:nth-child(2){--benefit-image:url("assets/hunterplus-benefit2.webp")}
+.step:nth-child(3){--benefit-image:url("assets/hunterplus-benefit3.webp")}
+.step:nth-child(4){--benefit-image:url("assets/hunterplus-benefit4.webp")}
+.benefit-icon{position:relative;z-index:1;margin-bottom:15px;color:#bd56ff;width:24px;height:24px}
+.step h3,.step p{z-index:1}
+.step h3{font-size:11px;margin:0 0 5px}
+.step p{font-size:9px;line-height:1.55;color:#c0b3ca}
+.telegram-band{position:relative;max-width:var(--maxw);height:145px;margin:0 auto;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(24px,4vw,55px);border-top:1px solid rgba(183,95,255,.48);border-bottom:1px solid rgba(183,95,255,.48);background:#10081b url("assets/hunterplus-telegram.webp") center 20%/cover no-repeat}
+.telegram-band:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,5,14,.97),rgba(9,5,14,.81) 36%,rgba(9,5,14,.18) 70%,rgba(9,5,14,.76))}
+.telegram-copy,.telegram-band .btn{position:relative;z-index:1}
+.telegram-copy h2{font-size:23px;font-weight:800;font-style:italic;margin-bottom:5px}
+.telegram-copy p{max-width:43ch;color:#d1c4db;font-size:10px;line-height:1.55}
+.telegram-band .btn{font-size:10px}
+.telegram-band .tg{background:transparent}
+footer{padding:34px 0 26px;margin-top:28px;border-top:1px solid rgba(218,192,247,.13);background:rgba(7,5,11,.74)}
+.footer-grid{display:grid;grid-template-columns:1.3fr .85fr .95fr .7fr .95fr;gap:24px}
+.foot-about .brand{font-size:17px}
+.foot-about p{margin-top:9px;color:#9f8caf;font-size:10px;max-width:26ch}
+.foot-column h3{margin:5px 0 11px;font-size:10px;color:#f2e9fa}
+.foot-column a,.foot-column span{display:block;margin:7px 0;color:#a99bb7;font-size:9px}
+.foot-column a:hover{color:#fff}
+.social-links{display:flex;align-items:center;gap:8px}
+.foot-column .social-links>a,.foot-column .social-links>span{width:30px;height:30px;display:grid;place-items:center;margin:0;border:1px solid rgba(188,113,255,.3);border-radius:50%;background:rgba(94,28,151,.48);color:#e8d5fa}
+.social-links svg{width:15px;height:15px;fill:currentColor}
+.foot-column .social-links>.social-inactive{color:#9687a1;background:rgba(49,38,60,.42);border-color:rgba(178,157,196,.14);opacity:.52}
+.social-links .tg-social{background:#7920d3}
+.footer-favorites{display:block;margin:7px 0;padding:0;border:0;background:none;color:#a99bb7;font:400 9px "Sora",sans-serif;cursor:pointer}
+.footer-favorites:hover{color:#fff}
+.inactive-link{opacity:.65;cursor:default}
+.crown-card{align-self:center;padding:15px 12px;border:1px solid rgba(193,117,255,.32);border-radius:10px;text-align:center;background:linear-gradient(145deg,rgba(89,24,151,.64),rgba(31,11,51,.86));box-shadow:inset 0 1px rgba(255,255,255,.05)}
+.crown-card .crown{display:block;color:#cb82ff;font-size:25px;line-height:1;margin-bottom:6px}
+.crown-card strong{display:block;font-size:10px}
+.crown-card p{margin-top:4px;color:#d6c4e4;font-size:8px;line-height:1.4}
+.legal{font-size:9px;color:#766b81;margin-top:22px;max-width:90ch}
+.rv{opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease}
+:focus-visible{outline-color:#c47cff}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){
+ .menu-toggle{display:inline-flex}
+ .nav-links{position:absolute;top:calc(100% + 5px);left:14px;right:14px;display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:12px;background:rgba(15,10,24,.98);border:1px solid rgba(215,186,247,.18);border-radius:14px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
+ .nav-links.open{opacity:1;visibility:visible;transform:translateY(0)}
+ .nav-links a{padding:10px 11px}
+ .nav-links #favoritesControl{padding:10px 11px;justify-content:flex-start}
+ .nav-links .tgbtn{display:flex;width:100%;height:auto;justify-content:center;padding:10px 12px;border-radius:8px;font-size:11px}
+ .nav-links .tgbtn .tg{width:18px;height:18px;padding:2px;background:#811eef}
+ .nav-links .search-control{width:100%;margin:4px 0}
+ .hero{min-height:600px}
+ .hero-copy{max-width:360px}
+ .hero-quote{right:3%;bottom:12%}
+ .how{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .count-strip{flex-wrap:wrap;align-items:flex-end}
+ .launch-copy{min-width:240px}
+}
+@media(max-width:640px){
+ :root{--nav-height:64px}
+ .nav{height:var(--nav-height);padding:0 17px}
+ .brand{font-size:14px}
+ .menu-toggle{font-size:11px;min-height:38px;min-width:44px}
+ .hero{min-height:auto;padding:calc(var(--nav-height) + clamp(230px,72vw,300px) + 25px) 0 46px;align-items:flex-start}
+ .hero-bg .hero-image{inset:var(--nav-height) 0 auto;height:clamp(250px,76vw,315px);background-size:auto 100%;background-position:60% center}
+ .hero-bg .hero-image::after{background:linear-gradient(180deg,rgba(5,4,9,.04),rgba(5,4,9,.05) 35%,rgba(5,4,9,.55) 76%,#050409 100%)}
+ .hero-bg .hero-background-video{top:var(--nav-height);height:clamp(250px,76vw,315px)}
+ .hero-bg .hero-video-shade{inset:var(--nav-height) 0 auto;height:clamp(250px,76vw,315px);background:linear-gradient(180deg,rgba(5,4,9,.05),rgba(5,4,9,.74))}
+ .hero-bg .vignette{background:linear-gradient(180deg,transparent,rgba(5,4,9,.06) 42%,#050409 100%)}
+ .hero-grid{padding:0 20px}
+ .hero-copy{max-width:none}
+ .kicker{font-size:9px;margin-bottom:12px}
+ .hero-logo-wrap{font-size:clamp(40px,12vw,58px);margin-bottom:12px}
+ .logline{font-size:12px;line-height:1.6;margin-bottom:16px}
+ .hero-cta{gap:8px}
+ .hero-cta .btn{font-size:10px;padding:10px 12px}
+  .hero-play{top:calc(var(--nav-height) + clamp(250px,76vw,315px) - 54px);left:auto;right:15px;width:40px;height:40px;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(13,7,22,.72);backdrop-filter:blur(5px);opacity:1;pointer-events:auto;visibility:visible;transform:none}
+  .hero-play::before{display:none}
+  .hero-play svg{z-index:1;width:15px;height:15px;margin-left:2px}
+ .hero:hover .hero-play{opacity:1;pointer-events:auto;visibility:visible;transform:none}
+ .hero-play:hover{background:transparent;transform:none}
+ .hero-play:hover::before{background:rgba(122,26,225,.86)}
+ .hero-quote{right:17px;bottom:auto;top:calc(var(--nav-height) + 20px);max-width:115px;font-size:14px}
+ .hero-dots{left:20px;bottom:14px}
+ .block{padding:32px 0}
+ #episodios{padding-top:8px}
+ .wrap{padding-inline:18px}
+ .episodes-heading{align-items:flex-start;flex-direction:column;gap:12px}
+ .head h2{font-size:30px}
+ .head p{font-size:11px}
+ .all-episodes{font-size:9px}
+ .rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .ep h3{font-size:11px}
+ .ep .dur{font-size:9px}
+ .count-strip{min-height:330px;padding:18px;display:flex;align-content:flex-end;align-items:flex-start;flex-direction:column;gap:12px;background:#120a1c url("assets/hunterplus-launch.webp") 60% 20%/cover no-repeat}
+ .count-strip:after{display:none}
+ .count-strip:before{background:linear-gradient(90deg,rgba(9,5,15,.85),rgba(10,5,18,.22)),linear-gradient(0deg,rgba(5,3,8,.85),transparent 80%)}
+ .launch-copy{min-width:0;margin:0}
+ .launch-copy strong{font-size:32px}
+ .launch-status{align-self:flex-start;font-size:9px;padding:8px 10px}
+ .launch-action{align-self:flex-start}
+ .count-strip .clock{align-self:flex-start;gap:6px}
+ .clock .u{min-width:48px;padding:8px 4px}
+ .clock .u span{font-size:21px}
+ #acesso{padding:14px 0 34px}
+ .how{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .step{min-height:145px;padding:16px 13px}
+ .step h3{font-size:10px}
+ .step p{font-size:8px}
+ .telegram-band{height:auto;min-height:175px;padding:25px 20px;align-items:flex-start;justify-content:center;flex-direction:column;gap:15px;background-position:55% center}
+ .telegram-band:before{background:linear-gradient(90deg,rgba(9,5,14,.92),rgba(9,5,14,.58)),linear-gradient(0deg,rgba(9,5,14,.4),transparent)}
+ .telegram-copy h2{font-size:22px}
+ .telegram-copy p{font-size:10px;max-width:34ch}
+ .telegram-band .btn{font-size:10px}
+ .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+ .foot-about{grid-column:1/-1}
+ .crown-card{grid-column:1/-1;max-width:230px;justify-self:start}
+ footer{padding:28px 0 22px;margin-top:22px}
+ .legal{font-size:8px;line-height:1.6}
+}
+@media(max-width:360px){
+ .rail{grid-template-columns:1fr}
+ .hero-cta .btn{font-size:9px;padding:9px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -554,7 +790,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-height) + 14px)}
       <input id="catalogSearch" type="search" placeholder="Buscar anime..." autocomplete="off" aria-label="Buscar anime">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
     </label>
-    <a class="btn btn-primary tgbtn" href="#"><svg class="tg" viewBox="0 0 24 24" fill="#1b0a00"><path d="M21.9 4.3 2.6 11.7c-1.1.4-1.1 1.6-.2 1.9l4.9 1.5 1.9 5.9c.3.8 1 .9 1.6.3l2.7-2.6 4.9 3.6c.9.5 1.6.2 1.8-.9l3.3-15.5c.3-1.3-.5-1.9-1.6-1.6Z"/></svg>Entrar no Telegram</a>
+    <a class="btn btn-primary tgbtn" href="https://t.me/animeforgecreator_bot" aria-label="Telegram"><svg class="tg" viewBox="0 0 24 24" fill="#1b0a00"><path d="M21.9 4.3 2.6 11.7c-1.1.4-1.1 1.6-.2 1.9l4.9 1.5 1.9 5.9c.3.8 1 .9 1.6.3l2.7-2.6 4.9 3.6c.9.5 1.6.2 1.8-.9l3.3-15.5c.3-1.3-.5-1.9-1.6-1.6Z"/></svg>Telegram</a>
   </div>
 </nav>
 <p class="sr-only" id="interactionStatus" role="status" aria-live="polite"></p>
@@ -571,53 +807,45 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-height) + 14px)}
   </div>
   <div class="hero-grid">
     <div class="hero-copy">
-      <span class="kicker rv"><span class="pulse"></span>ANIME EM DESTAQUE</span>
-      <h1 class="hero-logo-wrap rv"><img class="hero-logo" src="assets/hunter-x-hunter-logo.png" alt="Hunter × Hunter"></h1>
-      <p class="logline rv">A jornada de Gon Freecss em busca de seu pai. Uma aventura sobre amizade, coragem e o preço de se tornar um Hunter começa agora.</p>
+      <span class="kicker rv"><span class="pulse"></span>EXCLUSIVO HUNTER+</span>
+      <h1 class="hero-logo-wrap rv"><span>HUNTER</span><span><span class="title-x">×</span> HUNTER</span></h1>
+      <p class="logline rv">Uma jornada repleta de desafios, amizades e sonhos. Descubra o mundo de Hunter x Hunter agora!</p>
       <div class="hero-cta rv">
-        <a class="btn btn-primary tgbtn" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>Assistir Episódio 01</a>
-        <a class="btn btn-ghost" href="#previa"><span class="info-mark">i</span>Mais detalhes</a>
+        <a class="btn btn-primary tgbtn" href="https://t.me/animeforgecreator_bot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>Assistir Episódio 01</a>
+        <a class="btn btn-ghost" href="#episodios"><span class="info-mark">i</span>Mais detalhes</a>
       </div>
-      <a class="btn btn-primary tgbtn preview-end-cta" href="#" aria-live="polite">Aproveite tudo no nosso grupo do Telegram</a>
+      <a class="btn btn-primary tgbtn preview-end-cta" href="https://t.me/animeforgecreator_bot" aria-live="polite">Aproveite tudo no nosso grupo do Telegram</a>
       <p class="preview-error-message" id="previewError" aria-live="polite">Não foi possível carregar a prévia. Tente novamente.</p>
     </div>
   </div>
   <button class="hero-play" type="button" onclick="toggleHeroPreview()" aria-label="Reproduzir a prévia do vídeo">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
   </button>
+  <p class="hero-quote">Grandes aventuras<br>começam aqui!</p>
+  <div class="hero-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </header>
 
 <!-- ============ EPISODES ============ -->
 <section class="block" id="episodios">
   <div class="wrap">
+    <div class="episodes-heading rv">
+    <div class="head">
+      <h2>Episódios</h2>
+      <p>Acompanhe a jornada completa de Gon e seus amigos.</p>
+    </div>
+    <a class="all-episodes" href="#rail">Ver todos os episódios <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="rail" id="rail"></div>
     <div class="count-strip rv" id="lancamento" data-release-date="">
-      <div class="launch-copy"><span class="launch-label">PRÓXIMO LANÇAMENTO</span><strong>EPISÓDIO 02</strong><span>Em breve, continue acompanhando essa aventura!</span></div>
+      <div class="launch-copy"><span class="launch-label">PRÓXIMO LANÇAMENTO</span><strong>EPISÓDIO 02</strong><span>A aventura continua em breve!</span></div>
       <div class="launch-status" id="launchDateStatus"><span class="status-dot" aria-hidden="true"></span>Data ainda não anunciada</div>
-      <a class="btn btn-primary tgbtn launch-action" href="#" aria-label="Receber avisos de lançamento pelo Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg>Receber aviso no Telegram</a>
+      <a class="btn btn-primary tgbtn launch-action" href="https://t.me/animeforgecreator_bot" aria-label="Acompanhar novidades de lançamento pelo Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg>Receber Notificação</a>
       <div class="clock" id="clock" hidden aria-label="Contagem regressiva para o lançamento">
         <div class="u"><span id="d">00</span><small>DIAS</small></div>
         <div class="u"><span id="h">00</span><small>HORAS</small></div>
-        <div class="u"><span id="m">00</span><small>MIN</small></div>
-        <div class="u"><span id="s">00</span><small>SEG</small></div>
+        <div class="u"><span id="m">00</span><small>MINUTOS</small></div>
+        <div class="u"><span id="s">00</span><small>SEGUNDOS</small></div>
       </div>
-    </div>
-
-    <div class="head rv">
-      <h2>Episódios</h2>
-      <p>Reviva a jornada e acompanhe os próximos capítulos.</p>
-    </div>
-    <div class="rail" id="rail"></div>
-  </div>
-</section>
-
-<!-- ============ PREVIEW ============ -->
-<section class="block" id="previa">
-  <div class="wrap">
-    <div class="head rv"><div><span class="eyebrow">UM PRIMEIRO OLHAR</span><h2>Prévia da temporada</h2></div><p>Entre no universo de Hunter × Hunter. Um trecho especial para assistir em qualquer tela.</p></div>
-    <div class="poster rv season-trailer has-video-frame" role="button" tabindex="0" aria-label="Reproduzir prévia da temporada" onclick="startHeroPreviewFromSection()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();startHeroPreviewFromSection()}">
-      <div class="art" aria-hidden="true"></div>
-      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-      <div class="badge">Trailer oficial</div>
     </div>
   </div>
 </section>
@@ -625,40 +853,37 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-height) + 14px)}
 <!-- ============ HOW / EARLY ACCESS ============ -->
 <section class="block" id="acesso">
   <div class="wrap">
-    <div class="head rv"><div><span class="eyebrow">SUA PRÓXIMA AVENTURA</span><h2>Por que Hunter+?</h2></div><p>Um lugar feito para acompanhar cada descoberta, batalha e amizade.</p></div>
+    <div class="head rv"><div><h2>Por que assistir Hunter+?</h2></div><p>Uma experiência única para os fãs de anime.</p></div>
     <div class="how">
-      <div class="step rv"><div class="idx">01</div><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12.5 9 18l12-13"/></svg></div><h3>Streaming de alta qualidade</h3><p>Assista em alta definição, com uma experiência fluida em qualquer tela.</p></div>
-      <div class="step rv"><div class="idx">02</div><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 14.6 9.4 21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3Z"/></svg></div><h3>Conteúdo exclusivo</h3><p>Novidades e conteúdos selecionados para quem acompanha cada arco.</p></div>
-      <div class="step rv"><div class="idx">03</div><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17 17 4l3 3L7 20H4v-3Z"/><path d="m13 8 3 3M5 4v5M2.5 6.5h5M18 15v6M15 18h6"/></svg></div><h3>Atualizações constantes</h3><p>Novidades e lançamentos assim que forem anunciados.</p></div>
-      <div class="step rv"><div class="idx">04</div><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"/></svg></div><h3>Comunidade apaixonada</h3><p>Compartilhe teorias e descobertas com outros Hunters.</p></div>
+       <div class="step rv"><div class="idx">01</div><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 2.9 6.1L21 11l-6.1 2.9L12 20l-2.9-6.1L3 11l6.1-2.9L12 2Z"/></svg></div><h3>Streaming de Alta Qualidade</h3><p>Assista em HD, com a melhor qualidade.</p></div>
+       <div class="step rv"><div class="idx">02</div><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-3 8h7l-6 12 2-9H6l7-11Z"/></svg></div><h3>Conteúdo Exclusivo</h3><p>Episódios especiais, lançamentos antecipados e muito mais.</p></div>
+       <div class="step rv"><div class="idx">03</div><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M12 5h7v7"/></svg></div><h3>Atualizações Constantes</h3><p>Sempre com os lançamentos mais recentes.</p></div>
+       <div class="step rv"><div class="idx">04</div><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 15a4 4 0 0 1 5 4v1"/></svg></div><h3>Comunidade Apaixonada</h3><p>Faça parte de uma comunidade que ama anime tanto quanto você.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ============ CTA BAND ============ -->
-<div class="band rv">
-  <div class="bglow"></div>
-  <span class="eyebrow">UM UNIVERSO PARA DESCOBRIR</span>
-  <h2>Quer saber mais<br>sobre animes?</h2>
-  <p>Quer assistir a mais episódios completos? Entre no nosso Telegram e confira as novidades.</p>
-  <a class="btn btn-primary tgbtn" href="#"><svg class="tg" viewBox="0 0 24 24" fill="#1b0a00"><path d="M21.9 4.3 2.6 11.7c-1.1.4-1.1 1.6-.2 1.9l4.9 1.5 1.9 5.9c.3.8 1 .9 1.6.3l2.7-2.6 4.9 3.6c.9.5 1.6.2 1.8-.9l3.3-15.5c.3-1.3-.5-1.9-1.6-1.6Z"/></svg>Acessar o Telegram agora</a>
+<div class="telegram-band rv">
+  <div class="telegram-copy"><h2>Não perca nada!</h2><p>Entre no nosso Telegram e fique por dentro de todos os lançamentos em primeira mão!</p></div>
+  <a class="btn btn-primary tgbtn" href="https://t.me/animeforgecreator_bot"><svg class="tg" viewBox="0 0 24 24" fill="#1b0a00"><path d="M21.9 4.3 2.6 11.7c-1.1.4-1.1 1.6-.2 1.9l4.9 3.6c.9.5 1.6.2 1.8-.9l3.3-15.5c.3-1.3-.5-1.9-1.6-1.6Z"/></svg>Acessar Agora →</a>
 </div>
 
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
-    <div class="foot">
-      <a class="brand" href="#inicio"><span class="dot"></span>HUNTER<span class="brand-plus">+</span></a>
-      <div class="cols">
-        <a href="#inicio">Início</a>
-        <a href="#episodios">Episódios</a>
-        <a href="#lancamento">Lançamentos</a>
-        <a href="#previa">Prévia</a>
-        <a href="#acesso">Por que Hunter+</a>
-        <a class="tgbtn" href="#">Telegram</a>
-      </div>
+    <div class="footer-grid">
+      <div class="foot-about"><a class="brand" href="#inicio"><span class="dot"></span>HUNTER<span class="brand-plus">+</span></a><p>Mais que um anime, um mundo de histórias.</p></div>
+      <div class="foot-column"><h3>Links Rápidos</h3><a href="#inicio">Início</a><a href="#episodios">Episódios</a><a href="#lancamento">Lançamentos</a><button type="button" id="footerFavorites" class="footer-favorites">Favoritos</button></div>
+      <div class="foot-column"><h3>Suporte</h3><span class="inactive-link" aria-disabled="true">Fale Conosco</span><span class="inactive-link" aria-disabled="true">Termos de Uso</span><span class="inactive-link" aria-disabled="true">Política de Privacidade</span></div>
+      <div class="foot-column"><h3>Siga-nos</h3><div class="social-links">
+        <span class="social-inactive" aria-label="Discord — indisponível" aria-disabled="true" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.7a17 17 0 0 0-4.2-1.3l-.5 1a15.8 15.8 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.6 1 13.4 1.4 17.2a17 17 0 0 0 5.2 2.6l1.1-1.8-1.7-.8.4-.3c3.3 1.5 6.9 1.5 10.1 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.5-4.4-.8-8.1-3.9-11.5ZM8.8 14.9c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></span>
+        <span class="social-inactive" aria-label="YouTube — indisponível" aria-disabled="true" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg></span>
+        <a class="tgbtn tg-social" href="https://t.me/animeforgecreator_bot" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 2.6 11.7c-1.1.4-1.1 1.6-.2 1.9l4.9 1.5 1.9 5.9c.3.8 1 .9 1.6.3l2.7-2.6 4.9 3.6c.9.5 1.6.2 1.8-.9l3.3-15.5c.3-1.3-.5-1.9-1.6-1.6Z"/></svg></a>
+      </div></div>
+      <div class="crown-card"><span class="crown" aria-hidden="true">♛</span><strong>Hunter+</strong><p>A sua plataforma de animes favorita!</p></div>
     </div>
-    <p class="legal">Hunter+ é uma experiência para fãs de anime. Hunter × Hunter e seus personagens pertencem aos respectivos criadores e detentores de direitos. © 2026 Hunter+.</p>
+    <p class="legal">Hunter+ é uma experiência para fãs. Hunter × Hunter e seus personagens pertencem aos respectivos criadores e detentores de direitos.</p>
   </div>
 </footer>
 
@@ -695,10 +920,10 @@ document.querySelectorAll('.tgbtn').forEach(function(link){
 
 /* Catálogo apresentado conforme o briefing aprovado. */
 var eps = [
-  {id:"ep-01",n:"01",t:"O Início da Jornada",d:"Disponível",locked:false,image:"assets/onira-hero-background.webp",alt:"Gon Freecss ao lado dos seus amigos",position:"48% 42%"},
-  {id:"ep-02",n:"02",t:"Em breve...",d:"Acesso antecipado",locked:true,image:"assets/onira-hero-background.webp",alt:"Personagens de Hunter × Hunter",position:"69% 42%"},
-  {id:"ep-03",n:"03",t:"Em breve...",d:"Acesso antecipado",locked:true,image:"assets/onira-hero-background.webp",alt:"Personagens de Hunter × Hunter",position:"82% 43%"},
-  {id:"ep-04",n:"04",t:"Em breve...",d:"Acesso antecipado",locked:true,image:"assets/onira-video-preview-portrait.jpg",alt:"Hisoka, personagem de Hunter × Hunter",position:"center 34%"}
+  {id:"ep-01",n:"01",t:"O Início da Jornada",d:"Disponível",locked:false,image:"assets/hunterplus-ep01.webp",alt:"Gon em uma trilha verde"},
+  {id:"ep-02",n:"02",t:"Em Breve...",d:"Em breve",locked:true,image:"assets/hunterplus-ep02.webp",alt:"Killua sob a luz violeta"},
+  {id:"ep-03",n:"03",t:"Em Breve...",d:"Em breve",locked:true,image:"assets/hunterplus-ep03.webp",alt:"Kurapika em luz escarlate"},
+  {id:"ep-04",n:"04",t:"Em Breve...",d:"Em breve",locked:true,image:"assets/hunterplus-ep04-hisoka.webp",alt:"Hisoka com cabelo magenta e marcas de estrela e gota no rosto"}
 ];
 var rail=document.getElementById('rail');
 var catalogSearch=document.getElementById('catalogSearch');
@@ -755,12 +980,17 @@ function renderEpisodes(){
 
     var thumb=document.createElement("div");
     thumb.className="thumb";
-    var coverLink=document.createElement("a");
+    var coverLink=document.createElement(episode.locked?"div":"a");
     coverLink.className="episode-cover-link";
-    coverLink.href=TELEGRAM_URL;
-    coverLink.target="_blank";
-    coverLink.rel="noopener noreferrer";
-    coverLink.setAttribute("aria-label",(episode.locked?"Desbloquear":"Assistir")+" episódio "+episode.n+" no Telegram");
+    if(episode.locked){
+      coverLink.setAttribute("role","img");
+      coverLink.setAttribute("aria-label","Episódio "+episode.n+" bloqueado. Em breve.");
+    }else{
+      coverLink.href=TELEGRAM_URL;
+      coverLink.target="_blank";
+      coverLink.rel="noopener noreferrer";
+      coverLink.setAttribute("aria-label","Assistir episódio "+episode.n+" no Telegram");
+    }
 
     var image=document.createElement("img");
     image.className="episode-art";
@@ -780,7 +1010,7 @@ function renderEpisodes(){
       var lock=document.createElement("span");
       lock.className="lock";
       lock.setAttribute("aria-label","Episódio bloqueado");
-      lock.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path></svg><span>Bloqueado</span>';
+      lock.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path></svg><span>Em breve</span>';
       coverLink.appendChild(lock);
     }else{
       var availability=document.createElement("span");
@@ -793,7 +1023,7 @@ function renderEpisodes(){
     overlay.className="over";
     var playLabel=document.createElement("span");
     playLabel.className="pbtn";
-    playLabel.textContent=episode.locked?"Acessar no Telegram":"Assistir no Telegram";
+    playLabel.textContent=episode.locked?"Em breve":"Assistir no Telegram";
     overlay.appendChild(playLabel);
     coverLink.appendChild(overlay);
 
@@ -832,18 +1062,19 @@ function renderEpisodes(){
     var details=document.createElement("p");
     details.className="dur";
     details.textContent=episode.d;
-    var action=document.createElement("a");
-    action.className="episode-action";
-    action.href=TELEGRAM_URL;
-    action.target="_blank";
-    action.rel="noopener noreferrer";
-    action.setAttribute("aria-label",(episode.locked?"Acessar":"Assistir")+" episódio "+episode.n+" pelo Telegram");
-    action.innerHTML=(episode.locked?"Desbloquear no Telegram":"Assistir no Telegram")+' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
-
     card.appendChild(thumb);
     card.appendChild(title);
     card.appendChild(details);
-    card.appendChild(action);
+    if(!episode.locked){
+      var action=document.createElement("a");
+      action.className="episode-action";
+      action.href=TELEGRAM_URL;
+      action.target="_blank";
+      action.rel="noopener noreferrer";
+      action.setAttribute("aria-label","Assistir episódio "+episode.n+" pelo Telegram");
+      action.innerHTML='Assistir Episódio 01 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
+      card.appendChild(action);
+    }
     rail.appendChild(card);
   });
 
@@ -869,6 +1100,10 @@ favoritesControl.addEventListener("click",function(event){
   if(!favoritesOnly)document.querySelector('.nav-links a[href="#inicio"]').classList.add("nav-current");
   interactionStatus.textContent=favoritesOnly?"Exibindo episódios favoritos.":"Exibindo todos os episódios.";
   renderEpisodes();
+  document.getElementById("episodios").scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("footerFavorites").addEventListener("click",function(){
+  favoritesControl.click();
   document.getElementById("episodios").scrollIntoView({behavior:"smooth",block:"start"});
 });
 renderEpisodes();
