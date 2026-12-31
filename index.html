@@ -168,15 +168,6 @@ section{position:relative;z-index:2}
 .head p{color:var(--fog);max-width:40ch;font-size:15.5px;font-weight:300}
 
 /* ============ countdown ============ */
-.count-strip{background:linear-gradient(100deg,rgba(255,106,26,.12),rgba(84,40,255,.12));
-  border:1px solid var(--line);border-radius:20px;padding:26px 30px;display:flex;align-items:center;
-  justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:46px}
-.count-strip .lbl{font-size:14px;color:var(--fog);font-weight:500}
-.count-strip .lbl b{color:var(--white);font-weight:700;display:block;font-size:19px;margin-top:3px}
-.clock{display:flex;gap:14px}
-.clock .u{min-width:66px;text-align:center;background:rgba(8,7,13,.55);border:1px solid var(--line);border-radius:12px;padding:12px 8px}
-.clock .u span{display:block;font-family:"Anton";font-size:30px;color:var(--amber-hot);line-height:1}
-.clock .u small{font-size:11px;color:var(--fog-dim);letter-spacing:.05em}
 
 /* ============ episodes ============ */
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:20px;overflow-x:auto;
@@ -286,12 +277,6 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
   .meta .n{font-size:15px}
   .meta .k{font-size:10px}
   .block{padding:64px 0}
-  .count-strip{padding:20px 16px;gap:16px;margin-bottom:34px}
-  .count-strip .lbl b{font-size:17px}
-  .clock{width:100%;justify-content:space-between;gap:7px}
-  .clock .u{flex:1;min-width:0;padding:11px 4px}
-  .clock .u span{font-size:26px}
-  .clock .u small{font-size:9px}
   .head{align-items:flex-start;margin-bottom:28px}
   .head p{font-size:14px}
   .rail{grid-auto-columns:minmax(76vw,1fr);gap:14px}
@@ -367,16 +352,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .head h2{font-size:clamp(27px,3.5vw,38px);line-height:1}
 .head p{font-size:12px;color:#a99bb7;max-width:34ch}
 .eyebrow{display:block;margin-bottom:8px;color:#c17aff;font-size:9px;letter-spacing:.18em;font-weight:700}
-.count-strip{margin:4px 0 34px;padding:20px 24px;border:1px solid rgba(197,137,255,.23);border-radius:14px;background:linear-gradient(110deg,rgba(44,20,71,.94),rgba(17,11,29,.96));box-shadow:inset 0 1px rgba(255,255,255,.03);min-height:108px}
-.launch-copy{display:flex;flex-direction:column;gap:3px}
-.launch-label{font-size:9px;letter-spacing:.13em;color:#d0a3ff;font-weight:700}
-.launch-copy strong{font-size:18px;letter-spacing:-.025em}
-.launch-copy>span:last-child{font-size:11px;color:#a99bb7}
-.launch-status{display:flex;align-items:center;gap:10px;border:1px solid rgba(212,186,238,.18);border-radius:999px;padding:10px 15px;color:#ded2e9;font-size:11px;background:rgba(4,3,8,.22)}
-.launch-action{white-space:nowrap}
-.launch-action svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.status-dot{width:7px;height:7px;border-radius:50%;background:#bc7aff;box-shadow:0 0 10px rgba(188,122,255,.8)}
-.clock{display:none}
 .rail{grid-auto-columns:minmax(220px,1fr);gap:16px;padding:3px 2px 13px}
 .rail::-webkit-scrollbar{height:4px}.rail::-webkit-scrollbar-thumb{background:#492568}
 .ep{min-width:0}
@@ -428,7 +403,6 @@ footer{padding:36px 0 28px;margin-top:68px;border-top-color:rgba(218,192,247,.13
 .how{grid-template-columns:repeat(4,minmax(0,1fr))}
 .benefit-icon{width:25px;height:25px}
 .benefit-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.clock{display:none}
 #clock:not([hidden]){display:flex}
 .ep .thumb{isolation:isolate}
 .ep .episode-cover-link{position:absolute;inset:0;z-index:1;display:block;overflow:hidden;border-radius:inherit}
@@ -503,10 +477,6 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-height) + 14px)}
   .block{padding:52px 0}
   #episodios{padding-top:12px}
   .wrap{padding-inline:18px}
-  .count-strip{padding:17px 15px;gap:14px;margin-bottom:28px;border-radius:11px}
-  .launch-copy strong{font-size:15px}
-  .launch-status{padding:8px 10px;font-size:9px}
-  .count-strip .launch-action{width:100%;justify-content:center}
   .head{align-items:flex-start;margin-bottom:20px}
   .head h2{font-size:30px}
   .head p{font-size:11px;max-width:26ch}
@@ -531,7 +501,6 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-height) + 14px)}
 }
 @media(max-width:360px){
   .hero-cta .btn{font-size:9px;padding:9px 9px}
-  .launch-status{font-size:8px}
   .rail{grid-auto-columns:82vw}
 }
 /* ============ Hunter+ · reprodução da referência ============ */
@@ -624,24 +593,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .ep .episode-action{font-size:9px}
 .ep.is-locked .episode-action{display:none;color:#9c8da9;pointer-events:none}
 .ep.is-locked .episode-action:after{content:"";display:none}
-.count-strip{position:relative;isolation:isolate;overflow:hidden;min-height:235px;margin:26px auto 32px;padding:25px 30px;border:1px solid rgba(197,137,255,.32);border-radius:15px;background:#120a1c;box-shadow:0 20px 60px -40px rgba(140,54,223,.8);display:flex;align-items:flex-end;justify-content:flex-start;gap:17px}
-.count-strip:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(9,5,15,.96) 0%,rgba(10,5,18,.84) 39%,rgba(10,5,18,.3) 75%,rgba(10,5,18,.1)),linear-gradient(0deg,rgba(5,3,8,.58),transparent 76%);pointer-events:none}
-.count-strip:after{content:"";position:absolute;z-index:0;inset:0 0 0 auto;width:70%;background:url("assets/hunterplus-launch-feather.webp") right 60%/auto 200% no-repeat;pointer-events:none}
-.count-strip>*{position:relative;z-index:2}
-.launch-copy{display:flex;flex-direction:column;gap:3px;min-width:280px;margin-right:6px}
-.launch-label{font-size:9px;letter-spacing:.13em;color:#e3c7ff;font-weight:700}
-.launch-copy strong{font-size:clamp(28px,4vw,44px);font-weight:800;font-style:italic;letter-spacing:-.04em;line-height:1.1}
-.launch-copy>span:last-child{font-size:11px;color:#d1c2dc}
-.launch-status{align-self:flex-end;display:flex;align-items:center;gap:10px;border:1px solid rgba(212,186,238,.24);border-radius:999px;padding:10px 12px;color:#ded2e9;font-size:10px;background:rgba(4,3,8,.45);white-space:nowrap}
-.status-dot{width:7px;height:7px;border-radius:50%;background:#bc7aff;box-shadow:0 0 10px rgba(188,122,255,.8)}
-.launch-action{white-space:nowrap;align-self:flex-end}
-.launch-action svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
-.clock{display:none}
 #clock:not([hidden]){display:flex}
-.count-strip .clock{align-self:flex-end;gap:8px}
-.clock .u{min-width:57px;padding:9px 6px;border-radius:8px;background:rgba(10,3,19,.78);border:1px solid rgba(200,129,255,.38)}
-.clock .u span{font-family:"Anton";font-size:24px;color:#e1b7ff}
-.clock .u small{font-size:8px;color:#c7b2d7}
 #previa{display:none}
 #acesso{padding:18px 0 46px}
 .how{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -700,8 +652,6 @@ footer{padding:34px 0 26px;margin-top:28px;border-top:1px solid rgba(218,192,247
  .hero-copy{max-width:360px}
  .hero-quote{right:3%;bottom:12%}
  .how{grid-template-columns:repeat(2,minmax(0,1fr))}
- .count-strip{flex-wrap:wrap;align-items:flex-end}
- .launch-copy{min-width:240px}
 }
 @media(max-width:640px){
  :root{--nav-height:64px}
@@ -739,16 +689,6 @@ footer{padding:34px 0 26px;margin-top:28px;border-top:1px solid rgba(218,192,247
  .rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .ep h3{font-size:11px}
  .ep .dur{font-size:9px}
- .count-strip{min-height:330px;padding:18px;display:flex;align-content:flex-end;align-items:flex-start;flex-direction:column;gap:12px;background:#120a1c url("assets/hunterplus-launch.webp") 60% 20%/cover no-repeat}
- .count-strip:after{display:none}
- .count-strip:before{background:linear-gradient(90deg,rgba(9,5,15,.85),rgba(10,5,18,.22)),linear-gradient(0deg,rgba(5,3,8,.85),transparent 80%)}
- .launch-copy{min-width:0;margin:0}
- .launch-copy strong{font-size:32px}
- .launch-status{align-self:flex-start;font-size:9px;padding:8px 10px}
- .launch-action{align-self:flex-start}
- .count-strip .clock{align-self:flex-start;gap:6px}
- .clock .u{min-width:48px;padding:8px 4px}
- .clock .u span{font-size:21px}
  #acesso{padding:14px 0 34px}
  .how{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .step{min-height:145px;padding:16px 13px}
@@ -770,6 +710,32 @@ footer{padding:34px 0 26px;margin-top:28px;border-top:1px solid rgba(218,192,247
  .hero-cta .btn{font-size:9px;padding:9px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* ===== próximo lançamento ===== */
+.launch-banner{position:relative;isolation:isolate;overflow:hidden;margin:26px auto 32px;padding:20px 22px 22px;border:1px solid rgba(155,92,255,.6);border-radius:14px;background:#0d0820;box-shadow:0 0 30px -10px rgba(124,58,237,.7);min-height:290px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.launch-banner:before{content:"";position:absolute;inset:0;z-index:-1;background:url("assets/hunterplus-launch-killua.webp") right center/auto 100% no-repeat}
+.launch-banner .launch-label{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:6px;background:linear-gradient(90deg,#6d1fd6,#4c179b);font-size:11px;font-weight:700;letter-spacing:.02em;color:#fff}
+.launch-banner svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.launch-banner strong{display:block;margin-top:10px;font-size:52px;font-weight:800;font-style:italic;letter-spacing:-.03em;line-height:1.05;color:#fff}
+.launch-banner .launch-text{margin-top:6px;font-size:14px;color:#c79bff}
+.launch-row{display:flex;align-items:center;flex-wrap:wrap;gap:22px;margin-top:18px}
+.launch-banner .clock{display:flex;gap:12px}
+.launch-banner .clock[hidden],.launch-status[hidden]{display:none}
+.launch-banner .clock .u{width:76px;min-width:0;padding:12px 2px 10px;border:1px solid rgba(160,90,255,.65);border-radius:10px;background:rgba(24,10,52,.78);text-align:center;box-shadow:inset 0 0 18px rgba(124,58,237,.25)}
+.launch-banner .clock .u span{display:block;font:700 28px/1.1 "Sora",sans-serif;color:#fff}
+.launch-banner .clock .u small{display:block;margin-top:4px;font-size:9px;color:#d8cbea;letter-spacing:.04em}
+.launch-status{font-size:12px;color:#ded2e9;border:1px solid rgba(212,186,238,.24);border-radius:999px;padding:10px 14px}
+.launch-banner .launch-action{border-radius:999px;padding:14px 24px;white-space:nowrap;background:linear-gradient(90deg,#7c22e8,#5b16c9);border:1px solid #a366ff;color:#fff;box-shadow:0 0 22px rgba(139,45,255,.65)}
+@media(max-width:640px){
+ .launch-banner{min-height:0;padding:170px 14px 16px}
+ .launch-banner:before{background-size:auto 210px;background-position:right top;-webkit-mask-image:linear-gradient(180deg,#000 140px,transparent 210px);mask-image:linear-gradient(180deg,#000 140px,transparent 210px)}
+ .launch-banner strong{font-size:34px}
+ .launch-banner .launch-text{font-size:12px}
+ .launch-row{width:100%;gap:14px;margin-top:14px}
+ .launch-banner .clock{width:100%;gap:7px}
+ .launch-banner .clock .u{flex:1;width:auto}
+ .launch-banner .clock .u span{font-size:22px}
+ .launch-banner .launch-action{width:100%;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -836,15 +802,19 @@ footer{padding:34px 0 26px;margin-top:28px;border-top:1px solid rgba(218,192,247
     <a class="all-episodes" href="#rail">Ver todos os episódios <span aria-hidden="true">→</span></a>
     </div>
     <div class="rail" id="rail"></div>
-    <div class="count-strip rv" id="lancamento" data-release-date="">
-      <div class="launch-copy"><span class="launch-label">PRÓXIMO LANÇAMENTO</span><strong>EPISÓDIO 02</strong><span>A aventura continua em breve!</span></div>
-      <div class="launch-status" id="launchDateStatus"><span class="status-dot" aria-hidden="true"></span>Data ainda não anunciada</div>
-      <a class="btn btn-primary tgbtn launch-action" href="https://t.me/animeforgecreator_bot" aria-label="Acompanhar novidades de lançamento pelo Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg>Receber Notificação</a>
-      <div class="clock" id="clock" hidden aria-label="Contagem regressiva para o lançamento">
-        <div class="u"><span id="d">00</span><small>DIAS</small></div>
-        <div class="u"><span id="h">00</span><small>HORAS</small></div>
-        <div class="u"><span id="m">00</span><small>MINUTOS</small></div>
-        <div class="u"><span id="s">00</span><small>SEGUNDOS</small></div>
+    <div class="launch-banner rv" id="lancamento" data-release-date="2027-01-06T16:00:00-03:00">
+      <span class="launch-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16M8 15h3"></path></svg>PRÓXIMO LANÇAMENTO</span>
+      <strong>EPISÓDIO 02</strong>
+      <span class="launch-text">Em breve, continue acompanhando essa aventura!</span>
+      <div class="launch-row">
+        <div class="launch-status" id="launchDateStatus">Data ainda não anunciada</div>
+        <div class="clock" id="clock" hidden aria-label="Contagem regressiva para o lançamento">
+          <div class="u"><span id="d">00</span><small>DIAS</small></div>
+          <div class="u"><span id="h">00</span><small>HORAS</small></div>
+          <div class="u"><span id="m">00</span><small>MINUTOS</small></div>
+          <div class="u"><span id="s">00</span><small>SEGUNDOS</small></div>
+        </div>
+        <a class="btn btn-primary tgbtn launch-action" href="https://t.me/animeforgecreator_bot" aria-label="Acompanhar novidades de lançamento pelo Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg>Receber Notificação</a>
       </div>
     </div>
   </div>
@@ -1130,7 +1100,7 @@ if(Number.isFinite(configuredReleaseDate)&&configuredReleaseDate>Date.now()){
       clearInterval(launchClockTimer);
       launchClock.hidden=true;
       launchDateStatus.hidden=false;
-      launchDateStatus.lastChild.textContent="Nova data a anunciar";
+      launchDateStatus.textContent="Nova data a anunciar";
     }
   }
   updateLaunchClock();
