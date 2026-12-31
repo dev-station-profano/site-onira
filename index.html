@@ -770,6 +770,8 @@ footer{padding:34px 0 26px;margin-top:28px;border-top:1px solid rgba(218,192,247
  #episodios #rail{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding-bottom:12px}
  #episodios #rail>.ep{flex:0 0 68%;min-width:0;scroll-snap-align:start}
 }
+.hero-logo-img{display:block;width:min(420px,100%);height:auto;filter:drop-shadow(0 6px 24px rgba(0,0,0,.6))}
+@media(max-width:640px){.hero-logo-img{width:min(300px,86vw)}}
 </style>
 </head>
 <body>
@@ -808,7 +810,7 @@ footer{padding:34px 0 26px;margin-top:28px;border-top:1px solid rgba(218,192,247
   <div class="hero-grid">
     <div class="hero-copy">
       <span class="kicker rv"><span class="pulse"></span>EXCLUSIVO HUNTER+</span>
-      <h1 class="hero-logo-wrap rv"><span>HUNTER</span><span><span class="title-x">×</span> HUNTER</span></h1>
+      <h1 class="hero-logo-wrap rv"><img class="hero-logo-img" src="assets/hunter-x-hunter-logo.png" alt="Hunter × Hunter" width="988" height="427"></h1>
       <p class="logline rv">Uma jornada repleta de desafios, amizades e sonhos. Descubra o mundo de Hunter x Hunter agora!</p>
       <div class="hero-cta rv">
         <a class="btn btn-primary tgbtn" href="https://t.me/animeforgecreator_bot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>Assistir Episódio 01</a>
