@@ -529,7 +529,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .nav-links .btn-primary.tgbtn{background:#811eef;color:#fff}
 .menu-toggle{border-radius:8px;background:rgba(255,255,255,.05)}
 .hero{min-height:clamp(510px,49vw,680px);padding:calc(var(--nav-height) + 32px) 0 36px;align-items:center}
-.hero-bg .hero-image{inset:var(--nav-height) 0 0;background:url("assets/hunterplus-hero.webp") center 43%/cover no-repeat}
+.hero-bg .hero-image{inset:var(--nav-height) 0 0;background:url("assets/hunterplus-hero-gon.webp") center 22%/cover no-repeat}
 .hero-bg .hero-image::after{background:linear-gradient(90deg,rgba(5,4,9,.96) 0%,rgba(5,4,9,.83) 25%,rgba(5,4,9,.44) 48%,rgba(5,4,9,.03) 75%),linear-gradient(0deg,#050409 0%,transparent 22%,rgba(5,4,9,.1) 100%)}
 .hero-bg .hero-background-video{inset:var(--nav-height) 0 0;height:calc(100% - var(--nav-height));filter:brightness(.76) saturate(.95)}
 .hero-bg .hero-video-shade{inset:var(--nav-height) 0 0;background:linear-gradient(90deg,rgba(5,4,9,.89),rgba(5,4,9,.38) 55%,rgba(5,4,9,.05))}
@@ -659,7 +659,7 @@ footer{padding:34px 0 26px;margin-top:28px;border-top:1px solid rgba(218,192,247
  .brand{font-size:14px}
  .menu-toggle{font-size:11px;min-height:38px;min-width:44px}
  .hero{min-height:auto;padding:calc(var(--nav-height) + clamp(230px,72vw,300px) + 25px) 0 46px;align-items:flex-start}
- .hero-bg .hero-image{inset:var(--nav-height) 0 auto;height:clamp(250px,76vw,315px);background-size:auto 100%;background-position:60% center}
+ .hero-bg .hero-image{inset:var(--nav-height) 0 auto;height:clamp(250px,76vw,315px);background-size:cover;background-position:center top}
  .hero-bg .hero-image::after{background:linear-gradient(180deg,rgba(5,4,9,.04),rgba(5,4,9,.05) 35%,rgba(5,4,9,.55) 76%,#050409 100%)}
  .hero-bg .hero-background-video{top:var(--nav-height);height:clamp(250px,76vw,315px)}
  .hero-bg .hero-video-shade{inset:var(--nav-height) 0 auto;height:clamp(250px,76vw,315px);background:linear-gradient(180deg,rgba(5,4,9,.05),rgba(5,4,9,.74))}
@@ -735,6 +735,13 @@ footer{padding:34px 0 26px;margin-top:28px;border-top:1px solid rgba(218,192,247
  .launch-banner .clock .u{flex:1;width:auto}
  .launch-banner .clock .u span{font-size:22px}
  .launch-banner .launch-action{width:100%;justify-content:center}
+}
+/* topo no computador: foto inteira à direita, esmaecendo à esquerda */
+@media(min-width:901px){
+ .hero .hero-bg .hero-image{background:#050409;overflow:hidden}
+ .hero .hero-bg .hero-image::before{content:"";position:absolute;top:0;right:0;bottom:0;aspect-ratio:16/9;background:url("assets/hunterplus-hero-gon.webp") center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%);mask-image:linear-gradient(90deg,transparent,#000 28%)}
+ .hero .hero-bg .hero-image::after{background:linear-gradient(90deg,rgba(5,4,9,.92) 0%,rgba(5,4,9,.7) 24%,rgba(5,4,9,.15) 45%,transparent 60%),linear-gradient(0deg,#050409 0%,transparent 14%)}
+ .hero .hero-quote{top:calc(var(--nav-height) + 18px);bottom:auto;right:1.5%;font-size:21px}
 }
 </style>
 </head>
