@@ -765,6 +765,11 @@ footer{padding:34px 0 26px;margin-top:28px;border-top:1px solid rgba(218,192,247
  .hero .hero-play{top:calc(var(--nav-height) + 28.125vw - 24px);left:calc(50% - 24px);width:48px;height:48px}
  .hero .hero-quote{display:none}
 }
+/* celular: episódios lado a lado, deslizando para o lado */
+@media(max-width:640px){
+ #episodios #rail{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding-bottom:12px}
+ #episodios #rail>.ep{flex:0 0 68%;min-width:0;scroll-snap-align:start}
+}
 </style>
 </head>
 <body>
@@ -919,7 +924,7 @@ document.querySelectorAll('.tgbtn').forEach(function(link){
 
 /* Catálogo apresentado conforme o briefing aprovado. */
 var eps = [
-  {id:"ep-01",n:"01",t:"Luta de Chrollo versus Hisoka",d:"Disponível",locked:false,image:"assets/hunterplus-ep04-hisoka.webp",alt:"Hisoka com cabelo magenta e marcas de estrela e gota no rosto"},
+  {id:"ep-01",n:"01",t:"Chrollo vs Hisoka",d:"Disponível",locked:false,image:"assets/hunterplus-ep04-hisoka.webp",alt:"Hisoka com cabelo magenta e marcas de estrela e gota no rosto"},
   {id:"ep-02",n:"02",t:"Em Breve...",d:"Em breve",locked:true,image:"assets/hunterplus-ep02.webp",alt:"Killua sob a luz violeta"},
   {id:"ep-03",n:"03",t:"Em Breve...",d:"Em breve",locked:true,image:"assets/hunterplus-ep03.webp",alt:"Kurapika em luz escarlate"},
   {id:"ep-04",n:"04",t:"Em Breve...",d:"Em breve",locked:true,image:"assets/hunterplus-ep01.webp",alt:"Gon em uma trilha verde"}
