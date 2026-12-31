@@ -556,9 +556,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .hero-play{left:72%;top:48%;width:72px;height:72px;background:rgba(30,13,50,.38)}
 .hero-play:hover{background:rgba(122,26,225,.86)}
 .hero .preview-error-message{color:#f2d9ff}
-.hero-dots{position:absolute;z-index:3;bottom:20px;left:clamp(28px,5.5vw,82px);display:flex;gap:8px}
-.hero-dots i{display:block;width:7px;height:7px;border-radius:20px;background:rgba(217,191,246,.35)}
-.hero-dots i:first-child{width:22px;background:#ac47ff;box-shadow:0 0 13px rgba(172,71,255,.7)}
 .block{padding:28px 0 44px}
 #episodios{padding-top:24px}
 .wrap{max-width:var(--maxw);padding-inline:clamp(22px,3.5vw,52px)}
@@ -678,7 +675,6 @@ footer{padding:34px 0 26px;margin-top:28px;border-top:1px solid rgba(218,192,247
  .hero-play:hover{background:transparent;transform:none}
  .hero-play:hover::before{background:rgba(122,26,225,.86)}
  .hero-quote{right:17px;bottom:auto;top:calc(var(--nav-height) + 20px);max-width:115px;font-size:14px}
- .hero-dots{left:20px;bottom:14px}
  .block{padding:32px 0}
  #episodios{padding-top:8px}
  .wrap{padding-inline:18px}
@@ -835,7 +831,6 @@ footer{padding:34px 0 26px;margin-top:28px;border-top:1px solid rgba(218,192,247
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
   </button>
   <p class="hero-quote">Grandes aventuras<br>começam aqui!</p>
-  <div class="hero-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </header>
 
 <!-- ============ EPISODES ============ -->
