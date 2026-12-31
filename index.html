@@ -743,6 +743,18 @@ footer{padding:34px 0 26px;margin-top:28px;border-top:1px solid rgba(218,192,247
  .hero .hero-bg .hero-image::after{background:linear-gradient(90deg,rgba(5,4,9,.92) 0%,rgba(5,4,9,.7) 24%,rgba(5,4,9,.15) 45%,transparent 60%),linear-gradient(0deg,#050409 0%,transparent 14%)}
  .hero .hero-quote{top:calc(var(--nav-height) + 18px);bottom:auto;right:1.5%;font-size:21px}
 }
+/* foto e play centralizados */
+@media(min-width:901px){
+ .hero .hero-bg .hero-image::before{right:auto;left:50%;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+}
+@media(min-width:641px){
+ .hero .hero-play{top:calc(50% + var(--nav-height) / 2);left:50%;right:auto}
+}
+@media(max-width:640px){
+ .hero .hero-play{top:calc(var(--nav-height) + clamp(250px,76vw,315px) / 2 - 28px);left:calc(50% - 28px);right:auto;width:56px;height:56px;transform:none}
+ .hero .hero-play svg{width:20px;height:20px}
+ .hero.preview-playing .hero-play{opacity:0}
+}
 </style>
 </head>
 <body>
