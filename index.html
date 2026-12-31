@@ -755,6 +755,16 @@ footer{padding:34px 0 26px;margin-top:28px;border-top:1px solid rgba(218,192,247
  .hero .hero-play svg{width:20px;height:20px}
  .hero.preview-playing .hero-play{opacity:0}
 }
+/* celular: foto do topo completa (16:9), sem cortar as bordas */
+@media(max-width:640px){
+ .hero{padding-top:calc(var(--nav-height) + 56.25vw + 18px)}
+ .hero .hero-bg .hero-image,.hero .hero-bg .hero-background-video,.hero .hero-bg .hero-video-shade{top:var(--nav-height);bottom:auto;height:56.25vw}
+ .hero .hero-bg .hero-image{background-size:100% 100%;background-position:center}
+ .hero .hero-bg .hero-image::after{background:linear-gradient(180deg,transparent 82%,#050409 100%)}
+ .hero .hero-bg .vignette{display:none}
+ .hero .hero-play{top:calc(var(--nav-height) + 28.125vw - 24px);left:calc(50% - 24px);width:48px;height:48px}
+ .hero .hero-quote{display:none}
+}
 </style>
 </head>
 <body>
@@ -909,10 +919,10 @@ document.querySelectorAll('.tgbtn').forEach(function(link){
 
 /* Catálogo apresentado conforme o briefing aprovado. */
 var eps = [
-  {id:"ep-01",n:"01",t:"O Início da Jornada",d:"Disponível",locked:false,image:"assets/hunterplus-ep01.webp",alt:"Gon em uma trilha verde"},
+  {id:"ep-01",n:"01",t:"Luta de Chrollo versus Hisoka",d:"Disponível",locked:false,image:"assets/hunterplus-ep04-hisoka.webp",alt:"Hisoka com cabelo magenta e marcas de estrela e gota no rosto"},
   {id:"ep-02",n:"02",t:"Em Breve...",d:"Em breve",locked:true,image:"assets/hunterplus-ep02.webp",alt:"Killua sob a luz violeta"},
   {id:"ep-03",n:"03",t:"Em Breve...",d:"Em breve",locked:true,image:"assets/hunterplus-ep03.webp",alt:"Kurapika em luz escarlate"},
-  {id:"ep-04",n:"04",t:"Em Breve...",d:"Em breve",locked:true,image:"assets/hunterplus-ep04-hisoka.webp",alt:"Hisoka com cabelo magenta e marcas de estrela e gota no rosto"}
+  {id:"ep-04",n:"04",t:"Em Breve...",d:"Em breve",locked:true,image:"assets/hunterplus-ep01.webp",alt:"Gon em uma trilha verde"}
 ];
 var rail=document.getElementById('rail');
 var catalogSearch=document.getElementById('catalogSearch');
