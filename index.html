@@ -366,7 +366,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 <section class="block" id="episodios">
   <div class="wrap">
     <div class="count-strip rv">
-      <div class="lbl">Próximo episódio chega em<b>Episódio 13 — "A Lâmina Partida"</b></div>
+      <div class="lbl">Próximo episódio chega em<b>Episódio 13 — "Desistência"</b></div>
       <div class="clock" id="clock">
         <div class="u"><span id="d">00</span><small>DIAS</small></div>
         <div class="u"><span id="h">00</span><small>HORAS</small></div>
@@ -377,7 +377,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 
     <div class="head rv">
       <h2>Episódios</h2>
-      <p>Os lançados estão liberados. Os de acesso antecipado você desbloqueia pelo Telegram.</p>
+      <p>Os episódios listados estão bloqueados. Acesse o Telegram para desbloquear e assistir.</p>
     </div>
     <div class="rail" id="rail"></div>
   </div>
@@ -410,9 +410,9 @@ footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 <!-- ============ CTA BAND ============ -->
 <div class="band rv">
   <div class="bglow"></div>
-  <h2>O Véu já rasgou.<br>Você vai esperar?</h2>
-  <p>Entre na comunidade e assista ao episódio novo agora, antes de todo mundo.</p>
-  <a class="btn btn-primary tgbtn" href="#"><svg class="tg" viewBox="0 0 24 24" fill="#1b0a00"><path d="M21.9 4.3 2.6 11.7c-1.1.4-1.1 1.6-.2 1.9l4.9 1.5 1.9 5.9c.3.8 1 .9 1.6.3l2.7-2.6 4.9 3.6c.9.5 1.6.2 1.8-.9l3.3-15.5c.3-1.3-.5-1.9-1.6-1.6Z"/></svg>Entrar no Telegram agora</a>
+  <h2>Quer saber mais<br>sobre animes?</h2>
+  <p>Quer assistir a mais episódios completos? Entre no nosso Telegram e confira as novidades.</p>
+  <a class="btn btn-primary tgbtn" href="#"><svg class="tg" viewBox="0 0 24 24" fill="#1b0a00"><path d="M21.9 4.3 2.6 11.7c-1.1.4-1.1 1.6-.2 1.9l4.9 1.5 1.9 5.9c.3.8 1 .9 1.6.3l2.7-2.6 4.9 3.6c.9.5 1.6.2 1.8-.9l3.3-15.5c.3-1.3-.5-1.9-1.6-1.6Z"/></svg>Acessar o Telegram agora</a>
 </div>
 
 <!-- ============ FOOTER ============ -->
@@ -454,12 +454,15 @@ document.querySelectorAll('.tgbtn').forEach(function(a){ a.href = TELEGRAM_URL; 
 
 /* ======= episódios (troque títulos/arte à vontade) ======= */
 var eps = [
-  {n:10, t:"O Pacto de Sangue", d:"24 min", locked:false},
-  {n:11, t:"Névoa Carmesim",    d:"24 min", locked:false},
-  {n:12, t:"O Nome da Fera",    d:"25 min", locked:false},
-  {n:13, t:"A Lâmina Partida",  d:"Acesso antecipado", locked:true},
-  {n:14, t:"Sob o Véu",         d:"Acesso antecipado", locked:true},
-  {n:15, t:"O Último Caçador",  d:"Acesso antecipado", locked:true}
+  {n:10, t:"Véspera",           d:"Acesso antecipado", locked:true},
+  {n:11, t:"Partida",           d:"Acesso antecipado", locked:true},
+  {n:12, t:"Parasita",          d:"Acesso antecipado", locked:true},
+  {n:13, t:"Desistência",       d:"Acesso antecipado", locked:true},
+  {n:14, t:"Determinação",      d:"Acesso antecipado", locked:true},
+  {n:15, t:"Fera de Nen",       d:"Acesso antecipado", locked:true},
+  {n:16, t:"Especulação",       d:"Acesso antecipado", locked:true},
+  {n:17, t:"Escolha",           d:"Acesso antecipado", locked:true},
+  {n:18, t:"Cada um por si",    d:"Acesso antecipado", locked:true}
 ];
 var grads = [
   "radial-gradient(circle at 25% 25%,rgba(255,176,32,.6),transparent 50%),linear-gradient(150deg,#311433,#0b0a1a)",
@@ -478,7 +481,7 @@ eps.forEach(function(e,i){
     '<div class="thumb"><div class="g" style="background:'+grads[i%grads.length]+'"></div>'+
     '<div class="scan" style="position:absolute;inset:0;background:repeating-linear-gradient(transparent,transparent 3px,rgba(0,0,0,.15) 4px)"></div>'+
     '<span class="num">EP '+e.n+'</span>'+
-    (e.locked?'<span class="lock">Acesso antecipado</span>':'')+
+     (e.locked?'<span class="lock" aria-label="Episódio bloqueado">🔒 Bloqueado</span>':'')+
     '<div class="over"><span class="pbtn">'+(e.locked?'Desbloquear':'Assistir')+'</span></div></div>'+
     '<h3>'+e.t+'</h3><div class="dur">'+e.d+'</div>';
   rail.appendChild(el);
